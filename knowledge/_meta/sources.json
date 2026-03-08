@@ -1,0 +1,11 @@
+{
+  "credibility_scale": {
+    "5": "Official — Government (.go.th), Schema.org, Google Search Central",
+    "4": "Authoritative — Search Engine Journal, Moz, Ahrefs, industry associations",
+    "3": "Reputable — Major tech publications, conference presentations",
+    "2": "Community — Blog posts, forums (needs corroboration)",
+    "1": "Unverified — Individual opinions, undated"
+  },
+  "minimum_credibility": 3,
+  "sources": []
+}

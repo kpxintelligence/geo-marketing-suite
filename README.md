@@ -50,12 +50,16 @@ Full digital marketing workflow from audit to execution.
 | `market-seo` | SEO content audit |
 | `market-social` | Social media content calendar |
 
-### 🛠 Agency Operations (3 skills)
+### 🛠 Agency Operations (7 skills)
 | Skill | Purpose |
 |---|---|
 | `client-manager` | Agency CRM and client portfolio management |
 | `implementation-orchestrator` | Turn audit findings into sprint-based plans |
 | `skill-evolution` | Continuous learning and improvement system |
+| `slack-notifications` | Slack integration for team and client notifications |
+| `discord-notifications` | Discord integration for internal team coordination |
+| `flowaccount-billing` | FlowAccount invoicing and payment tracking |
+| `agency-automations` | Workflow automation orchestrator |
 
 ### 📚 Knowledge Base (`_evolution/`)
 Institutional memory that persists across engagements:
@@ -72,6 +76,9 @@ Institutional memory that persists across engagements:
 - **Domain-aware RAG** — Medical, Pet Care, Dining, Real Estate knowledge
 - **Client lifecycle management** — from lead to renewal
 - **Continuous improvement** — learns from every engagement
+- **Slack + Discord** — automated team notifications and client alerts
+- **FlowAccount** — Thai accounting integration for invoicing and payments
+- **Workflow automation** — event-driven notifications and scheduled tasks
 
 ## Tech Stack
 

@@ -115,14 +115,20 @@ def fetch_page(url: str, timeout: int = 30) -> dict:
                 if level == 1:
                     result["h1_tags"].append(text)
 
-        # Text content
-        for element in soup.find_all(["script", "style", "nav", "footer", "header"]):
-            element.decompose()
-        text = soup.get_text(separator=" ", strip=True)
-        result["text_content"] = text
-        result["word_count"] = len(text.split())
+        # Structured data (JSON-LD) — extract BEFORE decomposing scripts
+        for script in soup.find_all("script", type="application/ld+json"):
+            try:
+                data = json.loads(script.string)
+                result["structured_data"].append(data)
+            except (json.JSONDecodeError, TypeError):
+                result["errors"].append("Invalid JSON-LD detected")
 
-        # Links
+        # SSR check — BEFORE decomposing elements
+        js_app_roots = soup.find_all(
+            id=re.compile(r"(app|root|__next|__nuxt)", re.I)
+        )
+
+        # Links — extract BEFORE decomposing nav/header/footer
         parsed_url = urlparse(url)
         base_domain = parsed_url.netloc
         for link in soup.find_all("a", href=True):
@@ -145,21 +151,12 @@ def fetch_page(url: str, timeout: int = 30) -> dict:
             }
             result["images"].append(img_data)
 
-        # Structured data (JSON-LD)
-        for script in BeautifulSoup(response.text, "lxml").find_all(
-            "script", type="application/ld+json"
-        ):
-            try:
-                data = json.loads(script.string)
-                result["structured_data"].append(data)
-            except (json.JSONDecodeError, TypeError):
-                result["errors"].append("Invalid JSON-LD detected")
-
-        # SSR check — look for signs of client-side only rendering
-        noscript_tags = BeautifulSoup(response.text, "lxml").find_all("noscript")
-        js_app_roots = BeautifulSoup(response.text, "lxml").find_all(
-            id=re.compile(r"(app|root|__next|__nuxt)", re.I)
-        )
+        # NOW decompose non-content elements for text extraction
+        for element in soup.find_all(["script", "style", "nav", "footer", "header"]):
+            element.decompose()
+        text = soup.get_text(separator=" ", strip=True)
+        result["text_content"] = text
+        result["word_count"] = len(text.split())
 
         if js_app_roots:
             # Check if the app root has meaningful content
@@ -242,9 +239,11 @@ def fetch_robots_txt(url: str, timeout: int = 15) -> dict:
                     )
                 elif line.lower().startswith("sitemap:"):
                     sitemap_url = line.split(":", 1)[1].strip()
-                    # Handle case where "Sitemap:" splits off the "http"
-                    if not sitemap_url.startswith("http"):
-                        sitemap_url = "http" + sitemap_url
+                    if sitemap_url.startswith("//"):
+                        sitemap_url = "https:" + sitemap_url
+                    elif not sitemap_url.startswith("http"):
+                        # Skip malformed sitemap entries
+                        continue
                     result["sitemaps"].append(sitemap_url)
 
             # Determine status for each AI crawler
@@ -445,6 +444,13 @@ if __name__ == "__main__":
         sys.exit(1)
 
     target_url = sys.argv[1]
+    if not target_url.startswith("http"):
+        target_url = "https://" + target_url
+    _parsed = urlparse(target_url)
+    if _parsed.scheme not in ("http", "https") or not _parsed.netloc:
+        print(f"ERROR: Invalid URL: {target_url}. Use http:// or https://", file=sys.stderr)
+        sys.exit(1)
+
     mode = sys.argv[2] if len(sys.argv) > 2 else "page"
 
     if mode == "page":

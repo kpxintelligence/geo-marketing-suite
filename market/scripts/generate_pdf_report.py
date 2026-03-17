@@ -44,56 +44,26 @@ except ImportError:
 
 
 # ============================================================
-# THAI FONT REGISTRATION
+# THAI FONT REGISTRATION — via shared thai_fonts module
 # ============================================================
-THAI_FONT_AVAILABLE = False
 FONT_BODY = "Helvetica"
 FONT_BOLD = "Helvetica-Bold"
-FONT_THAI = "Helvetica"
-FONT_THAI_BOLD = "Helvetica-Bold"
 
-
-def _register_thai_fonts():
-    """Register Thai fonts. Sathu (body) + Krungthep (bold/heading)."""
-    global THAI_FONT_AVAILABLE, FONT_THAI, FONT_THAI_BOLD
-
-    # macOS Sathu + Krungthep — best Thai rendering in ReportLab
-    sathu = "/System/Library/Fonts/Supplemental/Sathu.ttf"
-    krungthep = "/System/Library/Fonts/Supplemental/Krungthep.ttf"
-    if os.path.exists(sathu) and os.path.exists(krungthep):
-        try:
-            pdfmetrics.registerFont(TTFont("Sathu", sathu))
-            pdfmetrics.registerFont(TTFont("Krungthep", krungthep))
-            FONT_THAI = "Sathu"
-            FONT_THAI_BOLD = "Krungthep"
-            THAI_FONT_AVAILABLE = True
-            return
-        except Exception:
-            pass
-
-    # Fallback: Noto Sans Thai
-    noto_paths = [
-        os.path.expanduser("~/.claude/skills/geo/fonts/NotoSansThai-Regular.ttf"),
-        os.path.expanduser("~/.claude/skills/market/fonts/NotoSansThai-Regular.ttf"),
-        "/Library/Fonts/NotoSansThai-Regular.ttf",
-    ]
-    for p in noto_paths:
-        if os.path.exists(p):
-            try:
-                pdfmetrics.registerFont(TTFont("NotoThai", p))
-                bold_p = p.replace("-Regular", "-Bold")
-                if os.path.exists(bold_p):
-                    pdfmetrics.registerFont(TTFont("NotoThai-Bold", bold_p))
-                else:
-                    pdfmetrics.registerFont(TTFont("NotoThai-Bold", p))
-                FONT_THAI = "NotoThai"
-                FONT_THAI_BOLD = "NotoThai-Bold"
-                THAI_FONT_AVAILABLE = True
-                return
-            except Exception:
-                continue
-
-_register_thai_fonts()
+try:
+    from thai_fonts import register_thai_fonts, FONT_THAI, FONT_THAI_BOLD
+    THAI_FONT_AVAILABLE = register_thai_fonts()
+except ImportError:
+    # Fallback: try loading from geo/scripts/ where thai_fonts.py lives
+    import sys as _sys
+    _geo_scripts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "geo", "scripts")
+    _sys.path.insert(0, os.path.abspath(_geo_scripts))
+    try:
+        from thai_fonts import register_thai_fonts, FONT_THAI, FONT_THAI_BOLD
+        THAI_FONT_AVAILABLE = register_thai_fonts()
+    except ImportError:
+        THAI_FONT_AVAILABLE = False
+        FONT_THAI = "Helvetica"
+        FONT_THAI_BOLD = "Helvetica-Bold"
 
 
 # ============================================================
@@ -559,7 +529,7 @@ def generate_report(data, output_path="MARKETING-REPORT.pdf", lang="en"):
         ]
 
     severity_colors = {
-        "Critical": DANGER, "High": CORAL, "Medium": WARNING, "Low": BRAND_BLUE,
+        "critical": DANGER, "high": CORAL, "medium": WARNING, "low": BRAND_BLUE,
     }
     severity_icons = {
         "Critical": "●", "High": "▲", "Medium": "■", "Low": "◆",
@@ -576,7 +546,7 @@ def generate_report(data, output_path="MARKETING-REPORT.pdf", lang="en"):
     ft = Table(findings_data, colWidths=[70, 410])
     ft_style = pro_table_style()
     for i, f in enumerate(findings, 1):
-        c = severity_colors.get(f.get("severity", "Medium"), WARNING)
+        c = severity_colors.get(f.get("severity", "medium").lower(), WARNING)
         ft_style.add('TEXTCOLOR', (0, i), (0, i), c)
         ft_style.add('FONTNAME', (0, i), (0, i), FONT_BOLD)
         ft_style.add('ALIGN', (0, i), (0, i), 'CENTER')
@@ -773,6 +743,16 @@ def main():
 
     with open(input_file, "r") as f:
         data = json.load(f)
+
+    if not isinstance(data, dict):
+        print("ERROR: JSON data must be a dictionary", file=sys.stderr)
+        sys.exit(1)
+    if "url" not in data:
+        print("WARNING: Missing 'url' field in JSON data", file=sys.stderr)
+    for key, val in data.get("categories", {}).items():
+        score = val.get("score") if isinstance(val, dict) else None
+        if score is not None and (not isinstance(score, (int, float)) or score < 0 or score > 100):
+            print(f"WARNING: Category '{key}' score {score} is outside 0-100 range", file=sys.stderr)
 
     generate_report(data, output_file, lang=lang)
     print(f"✓ Report generated: {output_file} (lang={lang})")

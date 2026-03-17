@@ -12,6 +12,7 @@ Extended: /llms-full.txt (detailed version)
 import sys
 import json
 import re
+import time
 from urllib.parse import urljoin, urlparse
 
 try:
@@ -238,10 +239,13 @@ def generate_llmstxt(url: str, max_pages: int = 30) -> dict:
         "",
     ]
 
+    page_num = 0
     for section, section_pages in pages.items():
         if section_pages:
             full_lines.append(f"## {section}")
             for page in section_pages:
+                page_num += 1
+                print(f"  Fetching {page_num}: {page['url']}", file=sys.stderr)
                 # Try to fetch page description
                 try:
                     page_resp = requests.get(page["url"], headers=DEFAULT_HEADERS, timeout=10)
@@ -254,6 +258,7 @@ def generate_llmstxt(url: str, max_pages: int = 30) -> dict:
                         full_lines.append(f"- [{page['title']}]({page['url']})")
                 except Exception:
                     full_lines.append(f"- [{page['title']}]({page['url']})")
+                time.sleep(0.5)  # Rate limit: be polite to the target server
             full_lines.append("")
 
     full_lines.extend([

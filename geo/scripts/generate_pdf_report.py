@@ -33,7 +33,7 @@ try:
     from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT, TA_JUSTIFY
     from reportlab.platypus import (
         SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-        PageBreak, HRFlowable, KeepTogether, FrameBreak
+        PageBreak, HRFlowable, KeepTogether
     )
     from reportlab.graphics.shapes import (
         Drawing, Rect, String, Circle, Line, Wedge, Group
@@ -48,56 +48,27 @@ except ImportError:
 
 
 # ============================================================
-# THAI FONT REGISTRATION
+# THAI FONT REGISTRATION — via shared thai_fonts module
 # ============================================================
-THAI_FONT_AVAILABLE = False
 FONT_BODY = "Helvetica"
 FONT_BOLD = "Helvetica-Bold"
 FONT_LIGHT = "Helvetica"
-FONT_THAI = "Helvetica"
-FONT_THAI_BOLD = "Helvetica-Bold"
 
-def _register_thai_fonts():
-    """Register Thai-capable fonts. Sathu (body) + Krungthep (bold/heading)."""
-    global THAI_FONT_AVAILABLE, FONT_THAI, FONT_THAI_BOLD
-
-    # macOS Sathu (body) + Krungthep (bold/heading) — best Thai rendering in ReportLab
-    sathu = "/System/Library/Fonts/Supplemental/Sathu.ttf"
-    krungthep = "/System/Library/Fonts/Supplemental/Krungthep.ttf"
-    if os.path.exists(sathu) and os.path.exists(krungthep):
-        try:
-            pdfmetrics.registerFont(TTFont("Sathu", sathu))
-            pdfmetrics.registerFont(TTFont("Krungthep", krungthep))
-            FONT_THAI = "Sathu"
-            FONT_THAI_BOLD = "Krungthep"
-            THAI_FONT_AVAILABLE = True
-            return
-        except Exception:
-            pass
-
-    # Fallback: Noto Sans Thai
-    search_paths = [
-        os.path.expanduser("~/.claude/skills/geo/fonts/NotoSansThai-Regular.ttf"),
-        "/Library/Fonts/NotoSansThai-Regular.ttf",
-        os.path.expanduser("~/Library/Fonts/NotoSansThai-Regular.ttf"),
-    ]
-    for p in search_paths:
-        if os.path.exists(p):
-            try:
-                pdfmetrics.registerFont(TTFont("NotoThai", p))
-                bold_p = p.replace("-Regular", "-Bold")
-                if os.path.exists(bold_p):
-                    pdfmetrics.registerFont(TTFont("NotoThai-Bold", bold_p))
-                else:
-                    pdfmetrics.registerFont(TTFont("NotoThai-Bold", p))
-                FONT_THAI = "NotoThai"
-                FONT_THAI_BOLD = "NotoThai-Bold"
-                THAI_FONT_AVAILABLE = True
-                return
-            except Exception:
-                continue
-
-_register_thai_fonts()
+try:
+    from thai_fonts import register_thai_fonts, FONT_THAI, FONT_THAI_BOLD
+    THAI_FONT_AVAILABLE = register_thai_fonts()
+except ImportError:
+    # Fallback if thai_fonts.py is not in path
+    import sys as _sys
+    _script_dir = os.path.dirname(os.path.abspath(__file__))
+    _sys.path.insert(0, _script_dir)
+    try:
+        from thai_fonts import register_thai_fonts, FONT_THAI, FONT_THAI_BOLD
+        THAI_FONT_AVAILABLE = register_thai_fonts()
+    except ImportError:
+        THAI_FONT_AVAILABLE = False
+        FONT_THAI = "Helvetica"
+        FONT_THAI_BOLD = "Helvetica-Bold"
 
 
 # ============================================================
@@ -416,10 +387,9 @@ def create_score_bar_chart(data, labels, width=440, height=200):
     chart.valueAxis.strokeColor = BORDER
     chart.categoryAxis.strokeColor = BORDER
 
-    # Color each bar
-    for i, s in enumerate(data):
-        chart.bars[0].fillColor = score_color(s)
-
+    # Color bars based on highest score value
+    avg_score = sum(data) / len(data) if data else 50
+    chart.bars[0].fillColor = score_color(avg_score)
     chart.bars[0].strokeColor = None
     chart.bars[0].strokeWidth = 0
     chart.bars.strokeColor = None
@@ -1153,11 +1123,9 @@ def generate_report(data, output_path="GEO-REPORT.pdf", lang="en"):
     if findings:
         severity_colors = {
             "critical": DANGER, "high": WARNING, "medium": BRAND_BLUE, "low": TEXT_SECONDARY,
-            "CRITICAL": DANGER, "HIGH": WARNING, "MEDIUM": BRAND_BLUE, "LOW": TEXT_SECONDARY,
         }
         severity_icons = {
             "critical": "●", "high": "▲", "medium": "■", "low": "◆",
-            "CRITICAL": "●", "HIGH": "▲", "MEDIUM": "■", "LOW": "◆",
         }
 
         for finding in findings:
@@ -1165,8 +1133,8 @@ def generate_report(data, output_path="GEO-REPORT.pdf", lang="en"):
             title = finding.get("title", "")
             description = finding.get("description", "")
             evidence_note = finding.get("evidence", "")
-            sev_color = severity_colors.get(severity, TEXT_SECONDARY)
-            icon = severity_icons.get(severity, "•")
+            sev_color = severity_colors.get(severity.lower(), TEXT_SECONDARY)
+            icon = severity_icons.get(severity.lower(), "•")
 
             elements.append(Paragraph(
                 f'<font color="{sev_color.hexval()}">{icon} [{severity.upper()}]</font>  <b>{title}</b>',
@@ -1465,6 +1433,15 @@ if __name__ == "__main__":
         else:
             with open(input_path) as f:
                 data = json.load(f)
+
+        if not isinstance(data, dict):
+            print("ERROR: JSON data must be a dictionary", file=sys.stderr)
+            sys.exit(1)
+        if "url" not in data:
+            print("WARNING: Missing 'url' field in JSON data", file=sys.stderr)
+        for key, val in data.get("scores", {}).items():
+            if not isinstance(val, (int, float)) or val < 0 or val > 100:
+                print(f"WARNING: Score '{key}' value {val} is outside 0-100 range", file=sys.stderr)
 
         result = generate_report(data, output_file, lang=lang)
         print(f"✓ Report generated: {result} (lang={lang})")

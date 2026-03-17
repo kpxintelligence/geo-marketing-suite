@@ -221,7 +221,11 @@ def main():
 
     topic = sys.argv[1]
     platforms = sys.argv[2].split(",") if len(sys.argv) > 2 else ["linkedin", "twitter", "instagram"]
-    days = int(sys.argv[3]) if len(sys.argv) > 3 else 30
+    try:
+        days = int(sys.argv[3]) if len(sys.argv) > 3 else 30
+    except ValueError:
+        print(f"ERROR: days must be a number, got '{sys.argv[3]}'", file=sys.stderr)
+        sys.exit(1)
 
     calendar = generate_calendar(topic, platforms, days)
     print(json.dumps(calendar, indent=2))

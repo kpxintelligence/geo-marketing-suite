@@ -271,6 +271,8 @@ if __name__ == "__main__":
 
     brand = sys.argv[1]
     domain = sys.argv[2] if len(sys.argv) > 2 else None
+    if domain and not domain.replace(".", "").replace("-", "").isalnum():
+        print(f"WARNING: Domain '{domain}' looks unusual. Expected format: example.com", file=sys.stderr)
 
     result = generate_brand_report(brand, domain)
     print(json.dumps(result, indent=2, default=str))

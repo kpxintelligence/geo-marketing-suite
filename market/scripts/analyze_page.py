@@ -10,7 +10,6 @@ import json
 import re
 import urllib.request
 import urllib.error
-import ssl
 from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
 
@@ -303,10 +302,6 @@ class MarketingPageParser(HTMLParser):
 
 def fetch_page(url):
     """Fetch a webpage and return its HTML content."""
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-
     headers = {
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -315,11 +310,10 @@ def fetch_page(url):
 
     req = urllib.request.Request(url, headers=headers)
     try:
-        response = urllib.request.urlopen(req, timeout=15, context=ctx)
+        response = urllib.request.urlopen(req, timeout=15)
         return response.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        return None
-    except Exception as e:
+    except (urllib.error.HTTPError, urllib.error.URLError, OSError) as e:
+        print(f"WARNING: Could not fetch {url}: {e}", file=sys.stderr)
         return None
 
 
@@ -339,16 +333,13 @@ def fetch_sitemap(url):
     parsed = urlparse(url)
     sitemap_url = f"{parsed.scheme}://{parsed.netloc}/sitemap.xml"
     try:
-        ctx = ssl.create_default_context()
-        ctx.check_hostname = False
-        ctx.verify_mode = ssl.CERT_NONE
         req = urllib.request.Request(sitemap_url, headers={"User-Agent": "MarketingBot/1.0"})
-        response = urllib.request.urlopen(req, timeout=10, context=ctx)
+        response = urllib.request.urlopen(req, timeout=10)
         content = response.read().decode("utf-8", errors="replace")
-        # Count URLs in sitemap
+        # Count URLs in sitemap — <url> tags always contain <loc>
         url_count = content.lower().count("<url>") or content.lower().count("<loc>")
         return {"exists": True, "url_count": url_count}
-    except:
+    except (urllib.error.HTTPError, urllib.error.URLError, OSError):
         return {"exists": False, "url_count": 0}
 
 
@@ -466,6 +457,11 @@ def main():
     url = sys.argv[1]
     if not url.startswith("http"):
         url = "https://" + url
+
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        print(f"ERROR: Invalid URL: {url}. Use http:// or https://", file=sys.stderr)
+        sys.exit(1)
 
     results = analyze(url)
     print(json.dumps(results, indent=2, default=str))

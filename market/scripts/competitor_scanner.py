@@ -10,7 +10,6 @@ import json
 import re
 import urllib.request
 import urllib.error
-import ssl
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
@@ -174,10 +173,6 @@ class CompetitorPageParser(HTMLParser):
 
 def fetch_page(url):
     """Fetch a webpage."""
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-
     headers = {
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
         "Accept": "text/html,application/xhtml+xml",
@@ -185,9 +180,10 @@ def fetch_page(url):
 
     req = urllib.request.Request(url, headers=headers)
     try:
-        response = urllib.request.urlopen(req, timeout=15, context=ctx)
+        response = urllib.request.urlopen(req, timeout=15)
         return response.read().decode("utf-8", errors="replace")
-    except:
+    except (urllib.error.HTTPError, urllib.error.URLError, OSError) as e:
+        print(f"WARNING: Could not fetch {url}: {e}", file=sys.stderr)
         return None
 
 
@@ -214,9 +210,9 @@ def scan_competitor(url):
     parser = CompetitorPageParser()
     try:
         parser.feed(html)
-    except:
+    except Exception as e:
         result["status"] = "error"
-        result["message"] = "Could not parse page"
+        result["message"] = f"Could not parse page: {e}"
         return result
 
     result["data"] = parser.get_results()
@@ -241,7 +237,7 @@ def scan_competitor(url):
                     "pricing_mentions": pricing_data["pricing"]["pricing_mentions"],
                     "sections": pricing_data["positioning"]["key_sections"]
                 }
-            except:
+            except Exception:
                 pass
             break
     else:
@@ -269,6 +265,13 @@ def main():
         return
 
     urls = sys.argv[1:]
+    for u in urls:
+        test_url = u if u.startswith("http") else f"https://{u}"
+        parsed = urlparse(test_url)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            print(f"ERROR: Invalid URL: {u}. Use http:// or https://", file=sys.stderr)
+            sys.exit(1)
+
     if len(urls) == 1:
         result = scan_competitor(urls[0])
         print(json.dumps(result, indent=2, default=str))

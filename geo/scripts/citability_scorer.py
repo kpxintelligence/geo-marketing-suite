@@ -339,5 +339,13 @@ if __name__ == "__main__":
         sys.exit(1)
 
     url = sys.argv[1]
+    if not url.startswith("http"):
+        url = "https://" + url
+    from urllib.parse import urlparse as _urlparse
+    _parsed = _urlparse(url)
+    if _parsed.scheme not in ("http", "https") or not _parsed.netloc:
+        print(f"ERROR: Invalid URL: {url}. Use http:// or https://", file=sys.stderr)
+        sys.exit(1)
+
     result = analyze_page_citability(url)
     print(json.dumps(result, indent=2, default=str))

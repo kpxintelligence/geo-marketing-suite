@@ -1,0 +1,104 @@
+{
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "AnimalShelter"],
+  "@id": "SITE_URL/#pet-hotel",
+  "name": "BUSINESS_NAME",
+  "alternateName": "BUSINESS_NAME_EN",
+  "url": "SITE_URL",
+  "logo": "SITE_URL/logo.png",
+  "image": "SITE_URL/facility-photo.jpg",
+  "description": "DESCRIPTION_TH",
+  "telephone": "PHONE_NUMBER",
+  "email": "EMAIL",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "STREET_ADDRESS",
+    "addressLocality": "DISTRICT",
+    "addressRegion": "PROVINCE",
+    "postalCode": "POSTAL_CODE",
+    "addressCountry": "TH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "07:00",
+      "closes": "20:00"
+    }
+  ],
+  "petsAllowed": true,
+  "additionalType": ["PetBoarding", "PetGrooming"],
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "CCTV 24 ชั่วโมง",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "พื้นที่วิ่งเล่นกลางแจ้ง",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "ห้องแอร์",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "สระว่ายน้ำสำหรับสุนัข",
+      "value": "VERIFY_WITH_CLIENT"
+    }
+  ],
+  "availableService": [
+    {
+      "@type": "Service",
+      "name": "รับฝากเลี้ยงสุนัข",
+      "description": "SERVICE_DESCRIPTION",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "THB",
+        "price": "PRICE_PER_NIGHT",
+        "unitText": "ต่อคืน"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "อาบน้ำตัดขน",
+      "description": "SERVICE_DESCRIPTION",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "THB",
+        "price": "GROOMING_PRICE"
+      }
+    }
+  ],
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "LICENSE",
+      "name": "ใบอนุญาตประกอบกิจการรับฝากสัตว์",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "กรมปศุสัตว์"
+      }
+    }
+  ],
+  "knowsAbout": [
+    "KEYWORD_1", "KEYWORD_2", "KEYWORD_3"
+  ],
+  "sameAs": [
+    "FACEBOOK_URL",
+    "INSTAGRAM_URL",
+    "LINE_URL",
+    "GOOGLE_MAPS_URL"
+  ],
+  "priceRange": "$$",
+  "currenciesAccepted": "THB",
+  "paymentAccepted": "Cash, Credit Card, QR Payment"
+}

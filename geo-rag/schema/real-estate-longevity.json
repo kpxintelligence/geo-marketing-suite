@@ -1,0 +1,110 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["RealEstateAgent", "LodgingBusiness"],
+      "@id": "SITE_URL/#project",
+      "name": "PROJECT_NAME",
+      "alternateName": "PROJECT_NAME_EN",
+      "url": "SITE_URL",
+      "logo": "SITE_URL/logo.png",
+      "image": "SITE_URL/project-photo.jpg",
+      "description": "DESCRIPTION_TH",
+      "telephone": "PHONE_NUMBER",
+      "email": "EMAIL",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "STREET_ADDRESS",
+        "addressLocality": "DISTRICT",
+        "addressRegion": "PROVINCE",
+        "postalCode": "POSTAL_CODE",
+        "addressCountry": "TH"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "LATITUDE",
+        "longitude": "LONGITUDE"
+      },
+      "numberOfRooms": "TOTAL_UNITS",
+      "petsAllowed": "VERIFY_WITH_CLIENT",
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "คลินิกในโครงการ (On-site Clinic)",
+          "value": "VERIFY_WITH_CLIENT"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "ห้องฉุกเฉิน 24 ชม.",
+          "value": "VERIFY_WITH_CLIENT"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "ระบบ Nurse Call",
+          "value": "VERIFY_WITH_CLIENT"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "สระว่ายน้ำ",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "ฟิตเนส",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "สวนสุขภาพ (Healing Garden)",
+          "value": "VERIFY_WITH_CLIENT"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Universal Design (มอก. 2208)",
+          "value": "VERIFY_WITH_CLIENT"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "CERTIFICATION",
+          "name": "CERTIFICATION_NAME",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "CERTIFYING_BODY"
+          }
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "ประเภทที่พัก",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "UNIT_TYPE_1",
+              "description": "UNIT_DESCRIPTION"
+            },
+            "priceCurrency": "THB",
+            "price": "STARTING_PRICE",
+            "priceValidUntil": "PRICE_VALID_DATE",
+            "availability": "https://schema.org/InStock"
+          }
+        ]
+      },
+      "knowsAbout": [
+        "KEYWORD_1", "KEYWORD_2", "KEYWORD_3"
+      ],
+      "sameAs": [
+        "FACEBOOK_URL",
+        "INSTAGRAM_URL",
+        "LINE_URL",
+        "GOOGLE_MAPS_URL"
+      ],
+      "priceRange": "$$$-$$$$",
+      "currenciesAccepted": "THB",
+      "paymentAccepted": "Bank Transfer, Credit Card"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "SITE_URL/#restaurant",
+  "name": "BUSINESS_NAME",
+  "alternateName": "BUSINESS_NAME_EN",
+  "url": "SITE_URL",
+  "logo": "SITE_URL/logo.png",
+  "image": "SITE_URL/restaurant-photo.jpg",
+  "description": "DESCRIPTION_TH",
+  "telephone": "PHONE_NUMBER",
+  "email": "EMAIL",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "STREET_ADDRESS",
+    "addressLocality": "DISTRICT",
+    "addressRegion": "PROVINCE",
+    "postalCode": "POSTAL_CODE",
+    "addressCountry": "TH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "LATITUDE",
+    "longitude": "LONGITUDE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "11:30",
+      "closes": "14:30",
+      "description": "Lunch"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "18:00",
+      "closes": "22:30",
+      "description": "Dinner"
+    }
+  ],
+  "servesCuisine": "CUISINE_TYPE",
+  "priceRange": "$$$$",
+  "acceptsReservations": true,
+  "hasMenu": "SITE_URL/menu",
+  "award": [
+    "AWARD_NAME_AND_YEAR"
+  ],
+  "starRating": {
+    "@type": "Rating",
+    "ratingValue": "MICHELIN_STARS_IF_ANY"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "CHEF_NAME",
+    "jobTitle": "Executive Chef",
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "CULINARY_SCHOOL"
+    },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "CHEF_CREDENTIAL"
+      }
+    ],
+    "knowsAbout": ["CHEF_EXPERTISE_1", "CHEF_EXPERTISE_2"]
+  },
+  "potentialAction": {
+    "@type": "ReserveAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "RESERVATION_URL",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    }
+  },
+  "amenityFeature": [
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Private Dining Room",
+      "value": "VERIFY_WITH_CLIENT"
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Wine Cellar",
+      "value": "VERIFY_WITH_CLIENT"
+    }
+  ],
+  "knowsAbout": [
+    "KEYWORD_1", "KEYWORD_2", "KEYWORD_3"
+  ],
+  "sameAs": [
+    "FACEBOOK_URL",
+    "INSTAGRAM_URL",
+    "GOOGLE_MAPS_URL",
+    "TRIPADVISOR_URL"
+  ],
+  "currenciesAccepted": "THB",
+  "paymentAccepted": "Cash, Credit Card, QR Payment"
+}

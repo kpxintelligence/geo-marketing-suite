@@ -20,6 +20,8 @@
 10. [คำสั่งด่วน / Quick Reference](#10-คำสั่งด่วน--quick-reference)
 11. [สถานการณ์ตัวอย่าง / Example Scenarios](#11-สถานการณ์ตัวอย่าง--example-scenarios)
 12. [FAQ / คำถามที่พบบ่อย](#12-faq--คำถามที่พบบ่อย)
+13. [Appendix A: คำอธิบาย Marketing Skills / Marketing Skills Reference](#13-appendix-a-คำอธิบาย-marketing-skills--marketing-skills-reference)
+14. [Appendix B: โครงสร้างโฟลเดอร์ / Folder Structure](#appendix-b-โครงสร้างโฟลเดอร์--folder-structure)
 
 ---
 
@@ -755,7 +757,341 @@ Lead → Discovery → Proposal → Negotiation → Onboarding → Active → Re
 
 ---
 
-## Appendix: โครงสร้างโฟลเดอร์ / Folder Structure
+## 13. Appendix A: คำอธิบาย Marketing Skills / Marketing Skills Reference
+
+### ภาพรวม
+
+ระบบ Marketing ประกอบด้วย **16 skills** แบ่งเป็น 4 กลุ่ม:
+
+| กลุ่ม | Skills | หน้าที่ |
+|---|---|---|
+| **Orchestrator** | `/market` | ศูนย์กลางสั่งงาน — route คำสั่งไปยัง skill ย่อย |
+| **วิเคราะห์ (Analysis)** | audit, copy, funnel, landing, competitors, brand, seo | ตรวจสอบสถานะ + หาจุดปรับปรุง |
+| **สร้างเนื้อหา (Generation)** | emails, social, ads, launch | สร้าง deliverables พร้อมใช้งาน |
+| **บริหาร (Operations)** | onboarding, report, report-pdf, proposal | รับลูกค้า + ส่งรายงาน + ปิดงาน |
+
+---
+
+### 13.1 `/market` — Main Orchestrator (ศูนย์กลางสั่งงาน)
+
+**หน้าที่:** เป็นตัวกลางรับคำสั่ง แล้ว route ไปยัง skill เฉพาะทางที่ถูกต้อง ไม่ต้องจำชื่อ skill ย่อยทั้งหมด — พิมพ์ `/market` ตามด้วย subcommand ได้เลย
+
+**Subcommands ทั้งหมด:**
+```
+/market audit <url>        → market-audit
+/market quick <url>        → quick marketing snapshot
+/market copy <url>         → market-copy
+/market emails             → market-emails
+/market social             → market-social
+/market ads <url>          → market-ads
+/market funnel <url>       → market-funnel
+/market landing <url>      → market-landing
+/market launch             → market-launch
+/market competitors <url>  → market-competitors
+/market brand <url>        → market-brand
+/market seo <url>          → market-seo
+/market report <url>       → market-report
+/market report-pdf <url>   → market-report-pdf
+/market proposal           → market-proposal
+```
+
+---
+
+### 13.2 `/market-onboarding` — Client Intake (รับลูกค้าใหม่)
+
+**หน้าที่:** เก็บข้อมูลลูกค้า Marketing รายใหม่ผ่านการถามทีละ 2-3 คำถาม ประเมิน Marketing Maturity Level (1-5) และสร้างโฟลเดอร์ + baseline report อัตโนมัติ
+
+**ข้อมูลที่เก็บ:**
+- Business model (B2B/B2C), ช่องทาง marketing ปัจจุบัน
+- งบประมาณ, เป้าหมาย (Leads/Sales/Awareness)
+- Social media presence, เว็บไซต์, คู่แข่ง
+
+**ผลลัพธ์:**
+- `clients/[slug]/profile.md` — ข้อมูลลูกค้า
+- `clients/[slug]/baseline-audit.md` — คะแนนเริ่มต้น
+- Marketing Maturity Level + quick-win recommendations
+
+**ใช้เมื่อ:** ลูกค้าใหม่ทุกราย — **ต้องรันก่อน audit เสมอ**
+
+---
+
+### 13.3 `/market audit` — Full Marketing Audit (ตรวจสอบเต็มรูปแบบ)
+
+**หน้าที่:** รัน 5 subagents พร้อมกันเพื่อวิเคราะห์เว็บไซต์แบบครอบคลุม ตรวจจับประเภทธุรกิจอัตโนมัติ (SaaS, e-commerce, agency, local, creator, marketplace) แล้วปรับเกณฑ์ให้ตรง
+
+**5 Subagents:**
+| Subagent | ตรวจอะไร |
+|---|---|
+| Content & Messaging | คุณภาพ copy, value proposition, brand voice |
+| Conversion | CTA, landing page UX, conversion path |
+| SEO | Keywords, backlinks, on-page optimization |
+| Competitive | คู่แข่ง, positioning, market share |
+| Brand & Trust | Social proof, testimonials, ความน่าเชื่อถือ |
+
+**ผลลัพธ์:** `MARKETING-AUDIT.md` — รายงานวิเคราะห์พร้อม Marketing Score 0-100
+
+**ใช้เมื่อ:** ต้องการวิเคราะห์สถานะ marketing ทั้งหมดของลูกค้า
+
+---
+
+### 13.4 `/market copy` — Copywriting Analysis & Generation (วิเคราะห์ + เขียน copy)
+
+**หน้าที่:** ดึง copy จากเว็บไซต์ (headlines, body, CTAs, social proof) มาวิเคราะห์ ให้คะแนน แล้วเขียน copy ใหม่ที่ดีกว่าพร้อม before/after เปรียบเทียบ
+
+**สิ่งที่วิเคราะห์:**
+- Headlines — ชัด, ดึงดูด, มี benefit หรือไม่
+- Body copy — อ่านง่าย, เน้นลูกค้า, มี framework (PAS/AIDA)
+- CTAs — ชัดเจน, urgent, ตำแหน่งเหมาะสม
+- Social proof — testimonials, ตัวเลข, logos
+
+**ผลลัพธ์:** `COPY-SUGGESTIONS.md` — copy เดิม vs copy ใหม่ + เหตุผลที่เปลี่ยน
+
+**ใช้เมื่อ:** copy ในเว็บอ่อน, conversion rate ต่ำ, ต้องการ copy ใหม่
+
+---
+
+### 13.5 `/market emails` — Email Sequence Generation (สร้าง email sequence)
+
+**หน้าที่:** สร้าง email sequences พร้อมส่ง — subject lines, body copy, timing, และ segmentation strategy ครบถ้วน
+
+**ประเภท sequence ที่สร้างได้:**
+- **Welcome** — ต้อนรับสมาชิกใหม่
+- **Nurture** — สร้างความสัมพันธ์ + educate
+- **Launch** — เปิดตัวสินค้า/บริการ
+- **Re-engagement** — ดึงลูกค้าเก่ากลับ
+- **Cart abandonment** — ตาม convert ผู้ที่ทิ้ง cart
+
+**ผลลัพธ์:** `EMAIL-SEQUENCES.md` — email ทุกฉบับพร้อม subject line, body, timing, หมายเหตุ segmentation
+
+**ใช้เมื่อ:** ต้องการสร้าง email marketing ใหม่หรือปรับปรุง sequence เดิม
+
+---
+
+### 13.6 `/market social` — Social Media Calendar (ปฏิทินโซเชียล 30 วัน)
+
+**หน้าที่:** วิเคราะห์ brand + audience แล้วสร้างปฏิทิน social media 30 วัน พร้อม posts, hooks, hashtags สำหรับแต่ละ platform
+
+**สิ่งที่ได้:**
+- แนะนำ platform ที่เหมาะกับธุรกิจ
+- Content pillars (3-5 หัวข้อหลัก)
+- Posts พร้อมใช้งาน — caption, hooks, hashtags
+- Repurposing strategy — 1 content ใช้ได้หลาย platform
+
+**ผลลัพธ์:** `SOCIAL-CALENDAR.md` — ปฏิทิน 30 วัน + content strategy + posts พร้อมโพสต์
+
+**ใช้เมื่อ:** ต้องการวางแผน social media หรือไม่รู้จะโพสต์อะไร
+
+---
+
+### 13.7 `/market ads` — Ad Creative & Copy (สร้างแคมเปญโฆษณา)
+
+**หน้าที่:** วิเคราะห์สินค้า/บริการ กลุ่มเป้าหมาย USP แล้วสร้างแคมเปญโฆษณาครบ — copy, targeting, งบประมาณ สำหรับหลาย platform
+
+**Platforms ที่รองรับ:**
+- Google Ads (Search + Display)
+- Meta (Facebook + Instagram)
+- LINE Ads / TikTok Ads (ถ้าเหมาะ)
+
+**สิ่งที่ได้ต่อ campaign:**
+- Ad copy หลาย variations (A/B testing)
+- Audience targeting recommendations
+- Budget allocation + bidding strategy
+- Creative specs + brief
+
+**ผลลัพธ์:** `AD-CAMPAIGNS.md` — แคมเปญพร้อมรัน + copy + targeting + budget
+
+**ใช้เมื่อ:** ต้องการสร้างหรือปรับปรุงแคมเปญโฆษณา
+
+---
+
+### 13.8 `/market funnel` — Sales Funnel Analysis (วิเคราะห์ funnel)
+
+**หน้าที่:** trace ทุกขั้นตอนจาก visitor → customer แล้วหาจุดที่คนหลุด (drop-off) พร้อมแนะวิธีแก้ + ประมาณ revenue impact
+
+**ตรวจจับ funnel type อัตโนมัติ:**
+- Lead generation | SaaS trial/demo | E-commerce
+- Webinar | Application | Community | Content
+
+**สิ่งที่วิเคราะห์ทุกขั้น:**
+- Friction points — อะไรทำให้คนหยุด
+- Clarity — เข้าใจง่ายไหม ต้องทำอะไรต่อ
+- Trust signals — มีหลักฐานความน่าเชื่อถือไหม
+- Conversion rate benchmarks — เทียบกับค่าเฉลี่ยอุตสาหกรรม
+
+**ผลลัพธ์:** `FUNNEL-ANALYSIS.md` — แผนผัง funnel + จุด drop-off + แผนแก้ไขจัดลำดับ
+
+**ใช้เมื่อ:** conversion rate ต่ำ, ไม่รู้ว่าคนหลุดตรงไหน
+
+---
+
+### 13.9 `/market landing` — Landing Page CRO (วิเคราะห์ landing page)
+
+**หน้าที่:** วิเคราะห์ landing page แบบ section-by-section ให้คะแนน 1-10 ทุก section พร้อมแนะ fixes จัดลำดับความสำคัญ
+
+**7-Point CRO Framework:**
+1. Hero section (headline + value prop)
+2. Social proof (testimonials, logos, numbers)
+3. Benefits/features presentation
+4. Objection handling
+5. CTA design + placement
+6. Trust & credibility signals
+7. Page speed + mobile experience
+
+**ตรวจจับ page type:** Lead capture, SaaS signup, E-commerce, Webinar, App download, Waitlist, Consultation
+
+**ผลลัพธ์:** `LANDING-CRO.md` — คะแนนแต่ละ section + conversion benchmarks + fixes จัดลำดับ
+
+**ใช้เมื่อ:** landing page convert ต่ำ, ต้องการ CRO ก่อนรัน ads
+
+---
+
+### 13.10 `/market launch` — Launch Playbook (แผนเปิดตัวสินค้า)
+
+**หน้าที่:** สร้างแผนเปิดตัวสินค้า/บริการแบบ week-by-week พร้อม templates, checklists, email sequences, social posts ทุกอย่างที่ต้องใช้
+
+**Timeline ที่สร้าง:**
+- **Pre-launch** (2-4 สัปดาห์ก่อน): สร้าง hype, collect waitlist
+- **Launch week**: เปิดตัว, push ทุกช่องทาง
+- **Post-launch** (1-2 สัปดาห์หลัง): follow-up, optimize, collect feedback
+
+**สิ่งที่ได้:**
+- Checklist ทุกสัปดาห์
+- Email sequences (teaser → launch → follow-up)
+- Social posts พร้อมใช้
+- Metrics dashboard template
+
+**ผลลัพธ์:** `LAUNCH-PLAYBOOK.md` — playbook สมบูรณ์พร้อม execute
+
+**ใช้เมื่อ:** เปิดตัวสินค้า/บริการ/feature ใหม่
+
+---
+
+### 13.11 `/market competitors` — Competitive Intelligence (วิเคราะห์คู่แข่ง)
+
+**หน้าที่:** หาคู่แข่ง 3 ระดับ (direct, indirect, aspirational) วิเคราะห์กลยุทธ์ marketing ของแต่ละราย แล้วหา gaps + โอกาสที่ลูกค้ายังไม่ได้ทำ
+
+**สิ่งที่วิเคราะห์ต่อคู่แข่ง:**
+- Positioning & messaging — พูดกับใคร, ยังไง
+- Channels — ใช้ช่องทางไหนบ้าง, เน้นอะไร
+- Content strategy — โพสต์อะไร, ถี่แค่ไหน
+- Pricing & offers — ราคา, promotions
+- Strengths & weaknesses — จุดแข็ง/จุดอ่อน
+
+**ผลลัพธ์:** `COMPETITOR-REPORT.md` — comparison table + positioning gaps + steal-worthy tactics
+
+**ใช้เมื่อ:** ต้องการรู้ว่าคู่แข่งทำอะไร, หาจุดต่างสำหรับ positioning
+
+---
+
+### 13.12 `/market brand` — Brand Voice Analysis (วิเคราะห์เสียงแบรนด์)
+
+**หน้าที่:** วิเคราะห์ว่าแบรนด์สื่อสารอย่างไรข้ามทุกช่องทาง (เว็บ, social, email, blog) แล้วสร้าง brand voice guidelines สำหรับใช้งานจริง
+
+**สิ่งที่วิเคราะห์:**
+- Tone — formal/casual, serious/playful, technical/simple
+- Voice — personality ของแบรนด์
+- Language patterns — คำที่ใช้บ่อย, ความยาวประโยค
+- Consistency — สม่ำเสมอข้ามช่องทางไหม
+
+**ผลลัพธ์:** `BRAND-VOICE.md` — brand voice guidelines + do's & don'ts + ตัวอย่าง tone แต่ละสถานการณ์
+
+**ใช้เมื่อ:** ต้องการให้ทีมเขียน content สม่ำเสมอ, จ้าง copywriter ใหม่
+
+---
+
+### 13.13 `/market seo` — SEO Content Audit (ตรวจ SEO)
+
+**หน้าที่:** ตรวจ SEO แบบผสม — รัน script อัตโนมัติ + manual expert review ครอบคลุม on-page SEO, E-E-A-T, keywords, technical SEO, และ content strategy
+
+**สิ่งที่ตรวจ:**
+- **On-page:** title, meta description, headings (H1-H6), internal links, images + alt text
+- **E-E-A-T:** ประสบการณ์, ความเชี่ยวชาญ, ความน่าเชื่อถือ
+- **Keywords:** target keywords, keyword gaps, search intent matching
+- **Technical:** schema/structured data, page speed, mobile-friendly
+- **Content strategy:** content gaps, topic clusters, link building opportunities
+
+**ผลลัพธ์:** `SEO-AUDIT.md` — findings + recommendations จัดลำดับ
+
+**ใช้เมื่อ:** ต้องการปรับปรุง organic search ranking
+
+---
+
+### 13.14 `/market report` — Marketing Report (รายงาน Markdown)
+
+**หน้าที่:** รวบรวมผลจาก skills ทั้งหมดที่รันไปแล้ว (audit, CRO, SEO, brand, competitors ฯลฯ) เข้าเป็นรายงาน Markdown ฉบับเดียว พร้อม scores + findings + action plan
+
+**สิ่งที่ได้:**
+- Executive summary
+- คะแนนรวม + คะแนนแยกรายด้าน
+- Key findings จัดลำดับ (Critical → High → Medium → Low)
+- Action plan พร้อม revenue impact estimates
+- ถ้ายังไม่เคยรัน skill ใด → จะรัน quick audit ให้อัตโนมัติ
+
+**ผลลัพธ์:** `MARKETING-REPORT.md` — รายงานสำหรับใช้ภายใน
+
+**ใช้เมื่อ:** ต้องการสรุปผลงานรวม, ใช้ภายในทีม
+
+---
+
+### 13.15 `/market report-pdf` — PDF Report (รายงาน PDF)
+
+**หน้าที่:** สร้างรายงาน PDF ที่สวยงาม มี visual elements — score gauges, bar charts, comparison tables, color-coded findings — สำหรับส่งลูกค้า
+
+**หน้ารายงาน:**
+- หน้าปก + Marketing Score gauge
+- Score breakdown (bar chart 6 categories)
+- Key findings + severity color-coding
+- Action plan จัดลำดับ
+- Competitive landscape (ถ้ามีข้อมูล)
+- Methodology
+
+**ผลลัพธ์:** `MARKETING-REPORT.pdf` — PDF พร้อมส่งลูกค้า
+
+**ใช้เมื่อ:** ส่งรายงานให้ลูกค้า, ต้องการ presentation-ready format
+
+---
+
+### 13.16 `/market proposal` — Client Proposal (สร้าง proposal)
+
+**หน้าที่:** สร้าง proposal มืออาชีพ — positioning, scope of work, pricing options, ROI projections — พร้อมส่งลูกค้าเพื่อปิดงาน
+
+**สิ่งที่ได้:**
+- Executive summary — สรุปปัญหา + โอกาส
+- Proposed services — scope ละเอียด
+- Pricing options — 2-3 packages (Good/Better/Best)
+- Timeline — แผนงานคร่าวๆ
+- ROI projections — ประมาณผลตอบแทน
+- Terms & conditions
+
+**ผลลัพธ์:** `CLIENT-PROPOSAL.md` — proposal พร้อมส่ง
+
+**ใช้เมื่อ:** ต้องการปิดงานลูกค้าใหม่, ส่ง proposal ตอบ RFP
+
+---
+
+### สรุป: เลือกใช้ Skill ไหนดี?
+
+| สถานการณ์ | Skill ที่แนะนำ |
+|---|---|
+| ลูกค้าใหม่มาถาม "ช่วยดูเว็บหน่อย" | `/market quick <url>` → ดูภาพรวม 60 วิ |
+| รับลูกค้าใหม่เข้าระบบ | `/market-onboarding` → เก็บข้อมูล + baseline |
+| ต้องการวิเคราะห์เต็ม | `/market audit <url>` → audit ครบทุกด้าน |
+| Copy ในเว็บอ่อน ไม่ convert | `/market copy <url>` → เขียน copy ใหม่ |
+| ต้องการ email marketing | `/market emails` → สร้าง sequence พร้อมส่ง |
+| ไม่รู้จะโพสต์อะไร | `/market social` → ปฏิทิน 30 วัน |
+| จะรัน ads แต่ไม่รู้จะเขียนอะไร | `/market ads <url>` → แคมเปญพร้อมรัน |
+| Conversion rate ต่ำ | `/market funnel <url>` → หาจุด drop-off |
+| Landing page ไม่ convert | `/market landing <url>` → CRO analysis |
+| เปิดตัวสินค้าใหม่ | `/market launch` → playbook ทุกสัปดาห์ |
+| อยากรู้ว่าคู่แข่งทำอะไร | `/market competitors <url>` → competitive intel |
+| ทีม content เขียนไม่สม่ำเสมอ | `/market brand <url>` → brand voice guide |
+| SEO ต้องปรับปรุง | `/market seo <url>` → SEO audit + fixes |
+| ส่งรายงานลูกค้า | `/market report-pdf <url>` → PDF สวยงาม |
+| ปิดงานลูกค้าใหม่ | `/market proposal` → proposal + pricing |
+
+---
+
+## Appendix B: โครงสร้างโฟลเดอร์ / Folder Structure
 
 ```
 ~/.claude/skills/

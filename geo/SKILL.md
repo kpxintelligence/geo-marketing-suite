@@ -9,7 +9,6 @@ description: >
   client-ready GEO report generation. Use when user says "geo", "seo", "audit",
   "AI search", "AI visibility", "optimize", "citability", "llms.txt", "schema",
   "brand mentions", "GEO report", or any URL for analysis.
-allowed-tools: Read, Grep, Glob, Bash, WebFetch, Write
 ---
 
 # GEO-SEO Analysis Tool — Claude Code Skill (February 2026)
@@ -81,6 +80,59 @@ Launch these 5 subagents simultaneously:
 2. Calculate composite GEO Score (0-100)
 3. Generate prioritized action plan
 4. Output client-ready report
+
+### Quick Snapshot (`/geo quick <url>`)
+
+**Purpose:** 60-second GEO visibility snapshot — ใช้ดูภาพรวมเร็วสำหรับ presales หรือ triage
+
+**Fetches (3 requests max):**
+1. Homepage HTML (`<url>`)
+2. `<url>/robots.txt`
+3. `<url>/llms.txt`
+
+**8 Quick Checks (จาก 3 fetches ข้างบน — ไม่ launch subagents):**
+
+| # | Check | วิธีตรวจ | ✅ Pass | ❌ Fail |
+|---|-------|---------|--------|--------|
+| 1 | Schema Markup | หา `<script type="application/ld+json">` ใน HTML | มี JSON-LD ≥1 ชิ้น | ไม่มี structured data |
+| 2 | AI Crawler Access | เช็ค robots.txt สำหรับ GPTBot, Google-Extended, Anthropic, PerplexityBot | Allow ≥3 bots | Block ≥2 bots |
+| 3 | llms.txt | เช็คว่า `/llms.txt` มีอยู่ (HTTP 200) | มี llms.txt | ไม่มี (404) |
+| 4 | Meta Tags | title + meta description + OG tags ครบ | ครบทั้ง 3 | ขาด ≥1 |
+| 5 | HTTPS | URL scheme เป็น https + ไม่ redirect ไป http | HTTPS valid | HTTP only หรือ mixed |
+| 6 | Mobile Viewport | มี `<meta name="viewport">` | มี viewport tag | ไม่มี |
+| 7 | Content Structure | มี H1, heading hierarchy ไม่ข้าม level, มี paragraphs | H1 + hierarchy ถูก | ไม่มี H1 หรือ hierarchy เสีย |
+| 8 | Page Size | HTML size < 3MB, ไม่มี render-blocking มากเกิน | < 3MB | ≥ 3MB |
+
+**Quick Score:**
+- นับจำนวน Pass ÷ 8 × 100 = **Quick GEO Score (0-100)**
+- ให้ verdict: 7-8 Pass = 🟢 Good, 5-6 = 🟡 Moderate, 3-4 = 🟠 Below Average, 0-2 = 🔴 Critical
+
+**Output Format (Inline):**
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  GEO QUICK SNAPSHOT — example.com
+  Score: 5/8 (63%) 🟡 Moderate
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Schema Markup    — Organization + LocalBusiness
+  ❌ AI Crawlers      — GPTBot blocked, PerplexityBot blocked
+  ❌ llms.txt         — Not found
+  ✅ Meta Tags        — Title + Description + OG present
+  ✅ HTTPS            — Valid SSL
+  ✅ Mobile Viewport  — Present
+  ✅ Content Structure — H1 present, hierarchy OK
+  ❌ Page Size        — 3.8MB (too large)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Top 3 Quick Wins:
+  1. Unblock AI crawlers in robots.txt
+  2. Add llms.txt to site root
+  3. Reduce page size (compress images)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  → Run /geo audit for full analysis
+```
+
+**Optional save:** `/geo quick <url> --save` → บันทึกเป็น `GEO-QUICK-SNAPSHOT.md`
+
+---
 
 ### Scoring Methodology
 
@@ -159,7 +211,7 @@ All commands generate structured output:
 | `/geo content` | `GEO-CONTENT-ANALYSIS.md` |
 | `/geo report` | `GEO-CLIENT-REPORT.md` (presentation-ready) |
 | `/geo report-pdf` | `GEO-REPORT.pdf` (professional PDF with charts) |
-| `/geo quick` | Inline summary (no file) |
+| `/geo quick` | Inline summary (or `GEO-QUICK-SNAPSHOT.md` with `--save`) |
 
 ---
 
@@ -220,3 +272,22 @@ The `/geo report-pdf <url>` command generates a professional, branded PDF report
 # Generate a client-ready report
 /geo report https://example.com
 ```
+
+
+---
+
+## Auto-Evolution Protocol (MANDATORY)
+
+**This skill participates in the agency-wide self-learning system.**
+**Follow `~/.claude/skills/_evolution/auto-learn.md` for the full protocol.**
+
+### BEFORE starting work:
+1. Read `~/.claude/skills/_evolution/memory.md` — apply Critical Rules
+2. Read `~/.claude/skills/_evolution/patterns/what-works.md` — use proven patterns
+3. Read `~/.claude/skills/_evolution/patterns/anti-patterns.md` — avoid known failures
+
+### AFTER completing work:
+1. Update `~/.claude/skills/_evolution/engagement-counter.md` — increment counter, log this engagement
+2. If bugs/lessons/patterns discovered → append to appropriate file in `~/.claude/skills/_evolution/`
+3. If counter hits 10-interval → auto-generate mini-retrospective
+4. If counter hits 30-interval → propose self-improvement to user

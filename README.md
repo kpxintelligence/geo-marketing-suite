@@ -28,7 +28,7 @@ Optimize websites for AI-powered search engines (ChatGPT, Perplexity, Gemini, Go
 | `geo-report` | Markdown GEO report generator |
 | `geo-report-pdf` | Professional PDF report with gauges and charts |
 
-### 📈 Marketing Skills (17 skills)
+### 📈 Marketing Skills (16 skills)
 Full digital marketing workflow from audit to execution.
 
 | Skill | Purpose |
@@ -50,12 +50,13 @@ Full digital marketing workflow from audit to execution.
 | `market-seo` | SEO content audit |
 | `market-social` | Social media content calendar |
 
-### 🛠 Agency Operations (7 skills)
+### 🛠 Agency Operations (8 skills)
 | Skill | Purpose |
 |---|---|
 | `client-manager` | Agency CRM and client portfolio management |
 | `implementation-orchestrator` | Turn audit findings into sprint-based plans |
 | `skill-evolution` | Continuous learning and improvement system |
+| `knowledge-updater` | Update domain knowledge base from client engagements |
 | `slack-notifications` | Slack integration for team and client notifications |
 | `discord-notifications` | Discord integration for internal team coordination |
 | `flowaccount-billing` | FlowAccount invoicing and payment tracking |
@@ -97,7 +98,7 @@ Institutional memory that persists across engagements:
 
 2. Install Python dependencies:
    ```bash
-   pip install reportlab
+   pip install reportlab requests beautifulsoup4 lxml
    ```
 
 3. Use in Claude Code:

@@ -59,21 +59,25 @@ description: >
 
 ### Full Audit (`/geo audit <url>`)
 
-**Phase 1: Discovery (Sequential)**
-1. Fetch homepage HTML (curl or WebFetch)
+**Phase 1: Discovery**
+1. Fetch homepage + robots.txt + llms.txt **พร้อมกัน** (3 parallel requests)
 2. Detect business type (SaaS, Local, E-commerce, Publisher, Agency, Other)
-3. Extract key pages from sitemap.xml or internal links (up to 50 pages)
+3. Extract key pages from sitemap.xml or internal links — **default 15 pages** (50 with `--deep`/`--full`)
+4. Fetch pages in **batches of 5** (parallel), 0.3s between batches
 
-**Phase 2: Parallel Analysis (Delegate to Subagents)**
-Launch these 5 subagents simultaneously:
+**Phase 2: Subagent Delegation — Staggered Launch**
 
-| Subagent | File | Responsibility |
-|----------|------|---------------|
-| geo-ai-visibility | `agents/geo-ai-visibility.md` | GEO audit, citability, AI crawlers, llms.txt, brand mentions |
-| geo-platform-analysis | `agents/geo-platform-analysis.md` | Platform-specific optimization (ChatGPT, Perplexity, Google AIO) |
-| geo-technical | `agents/geo-technical.md` | Technical SEO, Core Web Vitals, crawlability, indexability |
-| geo-content | `agents/geo-content.md` | Content quality, E-E-A-T, readability, AI content detection |
-| geo-schema | `agents/geo-schema.md` | Schema markup detection, validation, generation |
+> Subagents 3+5 launch IMMEDIATELY after step 1 (homepage ready).
+> Subagents 1+4 launch after first batch (5 pages) completes.
+> Subagent 2 launches ONLY with `--brands` or `--full` flag.
+
+| Subagent | File | Launch | Responsibility |
+|----------|------|--------|---------------|
+| geo-ai-visibility | `geo/agents/geo-ai-visibility.md` | After batch 1 | AI citability scoring, passage analysis |
+| geo-platform-analysis | `geo/agents/geo-platform-analysis.md` | After batch 1 | ChatGPT / Perplexity / Google AIO readiness |
+| geo-technical | `geo/agents/geo-technical.md` | **Early (homepage)** | AI crawler access, llms.txt, meta tags |
+| geo-content | `geo/agents/geo-content.md` | After batch 1 | Content quality, E-E-A-T signals |
+| geo-schema | `geo/agents/geo-schema.md` | **Early (homepage)** | Schema detection, validation, generation |
 
 **Phase 3: Synthesis (Sequential)**
 1. Collect all subagent reports
@@ -243,9 +247,11 @@ The `/geo report-pdf <url>` command generates a professional, branded PDF report
 
 ## Quality Gates
 
-- **Crawl limit:** Max 50 pages per audit (focus on quality over quantity)
-- **Timeout:** 30 seconds per page fetch
-- **Rate limiting:** 1-second delay between requests, max 5 concurrent
+- **Crawl limit:** Default **15 pages** — use `--deep` or `--full` for 50 pages
+- **Batch fetch:** 5 pages concurrent per batch
+- **Timeout:** **15 seconds** per page fetch
+- **Rate limiting:** **0.3 seconds between batches** (not per page)
+- **Brand mentions:** Skipped by default — use `--brands` or `--full` to include
 - **Robots.txt:** Always respect, always check
 - **Duplicate detection:** Skip pages with >80% content similarity
 

@@ -415,8 +415,9 @@ def crawl_sitemap(url: str, max_pages: int = 50, timeout: int = 15) -> list:
                                         discovered_pages.add(loc_tag.text.strip())
                                     if len(discovered_pages) >= max_pages:
                                         break
-                        except Exception:
-                            pass
+                        except Exception as e:
+                            import sys
+                            print(f"[fetch_page] child sitemap fetch failed: {e}", file=sys.stderr)
                     if len(discovered_pages) >= max_pages:
                         break
 
@@ -431,7 +432,9 @@ def crawl_sitemap(url: str, max_pages: int = 50, timeout: int = 15) -> list:
                 if discovered_pages:
                     break
 
-        except Exception:
+        except Exception as e:
+            import sys
+            print(f"[fetch_page] sitemap URL failed, skipping: {e}", file=sys.stderr)
             continue
 
     return list(discovered_pages)[:max_pages]

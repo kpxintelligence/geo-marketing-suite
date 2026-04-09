@@ -128,8 +128,8 @@ def check_wikipedia_presence(brand_name: str) -> dict:
                 if brand_name.lower() in top_title:
                     result["has_wikipedia_page"] = True
                 result["wikipedia_search_results"] = len(search_results)
-    except Exception:
-        pass
+    except Exception as e:
+        result.setdefault("errors", []).append(f"Wikipedia check failed (result may be incomplete): {e}")
 
     # Check Wikidata
     try:
@@ -142,8 +142,8 @@ def check_wikipedia_presence(brand_name: str) -> dict:
                 result["has_wikidata_entry"] = True
                 result["wikidata_id"] = entities[0].get("id", "")
                 result["wikidata_description"] = entities[0].get("description", "")
-    except Exception:
-        pass
+    except Exception as e:
+        result.setdefault("errors", []).append(f"Wikidata check failed (result may be incomplete): {e}")
 
     result["recommendations"] = [
         "If eligible, create a Wikipedia article (requires notability criteria)",

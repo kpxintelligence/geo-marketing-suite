@@ -59,7 +59,7 @@ Traditional SEO optimizes for search engine rankings. GEO optimizes for AI citat
    - Service pages (Agency indicator)
    - Address/phone/Google Maps embed (Local business indicator)
 
-3. Classify the business type using these patterns:
+4. Classify the business type using these patterns:
 
 | Business Type | Detection Signals |
 |---|---|

@@ -48,11 +48,49 @@ This is the flagship command. It launches **5 parallel subagents** to analyze th
 **Composite Marketing Score** = Weighted average of all 6 categories
 
 ### Quick Snapshot (`/market quick <url>`)
-Fast 60-second assessment. Do NOT launch subagents. Instead:
-1. Fetch the homepage using WebFetch
-2. Evaluate: headline clarity, CTA strength, value proposition, trust signals, mobile readiness
-3. Output a quick scorecard with top 3 wins and top 3 fixes
-4. Keep output under 30 lines
+
+**Purpose:** 60-second marketing snapshot — ใช้สำหรับ presales หรือ triage ก่อน sales call
+
+**Fetches:** Homepage HTML เท่านั้น (1 request — ไม่ launch subagents)
+
+**8 Quick Checks:**
+
+| # | Check | ✅ Pass | ❌ Fail |
+|---|-------|--------|--------|
+| 1 | Headline Clarity | Value prop ชัดใน 5 วินาที | คลุมเครือ / generic |
+| 2 | CTA Strength | CTA ชัด, action-oriented, above the fold | ไม่มี / ซ่อนอยู่ |
+| 3 | Value Proposition | ตอบ "ทำไมต้องเลือกเรา" ชัด | ไม่ต่างจากคู่แข่ง |
+| 4 | Trust Signals | Reviews, logos, certifications visible | ไม่มี social proof |
+| 5 | Mobile Readiness | Viewport tag + responsive layout | ไม่มี viewport |
+| 6 | Contact / Lead Capture | Form หรือ phone/email visible | ต้องคลิกหลายขั้น |
+| 7 | Content Quality | Real copy, specifics, benefits | Lorem ipsum / vague |
+| 8 | Page Speed Indicators | HTML < 3MB, ไม่มี render-blocking มาก | > 3MB |
+
+**Quick Score:** Pass ÷ 8 × 100  
+**Verdict:** 7-8 = 🟢 Strong, 5-6 = 🟡 Average, 3-4 = 🟠 Weak, 0-2 = 🔴 Critical
+
+**Output Format:**
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MARKETING QUICK SNAPSHOT — example.com
+  Score: 4/8 (50%) 🟠 Weak
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Headline Clarity    — "Premium Medical Care in Bangkok"
+  ❌ CTA Strength        — "Contact Us" only, no form above fold
+  ❌ Value Proposition   — ไม่ต่างจาก clinic ทั่วไป
+  ✅ Trust Signals       — JCI logo + Google 4.8★ visible
+  ✅ Mobile Readiness    — Responsive OK
+  ❌ Contact Capture     — ต้องเลื่อนลงไป footer
+  ✅ Content Quality     — Real services listed with prices
+  ❌ Page Speed          — 4.1MB homepage
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Top 3 Quick Wins:
+  1. เพิ่ม lead capture form ด้านบน (above fold)
+  2. เปลี่ยน CTA เป็น "Book Free Consultation"
+  3. Compress images — ลด 4.1MB → <1MB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  → Run /market audit for full analysis
+```
 
 ### Individual Commands
 For all other commands (`/market copy`, `/market emails`, etc.), route to the corresponding sub-skill in `skills/market-<command>/SKILL.md`.

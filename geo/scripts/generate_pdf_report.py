@@ -1431,7 +1431,7 @@ if __name__ == "__main__":
         if input_path == "-":
             data = json.loads(sys.stdin.read())
         else:
-            with open(input_path) as f:
+            with open(input_path, encoding="utf-8") as f:
                 data = json.load(f)
 
         if not isinstance(data, dict):

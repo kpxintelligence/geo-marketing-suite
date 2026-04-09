@@ -226,7 +226,7 @@ def generate_llmstxt(url: str, max_pages: int = 30) -> dict:
     llms_lines.extend([
         "## Contact",
         f"- Website: {base_url}",
-        f"- Email: contact@{parsed.netloc}",
+        f"- Email: [Add your contact email here]",
         "",
     ])
 
@@ -264,7 +264,7 @@ def generate_llmstxt(url: str, max_pages: int = 30) -> dict:
     full_lines.extend([
         "## Contact",
         f"- Website: {base_url}",
-        f"- Email: contact@{parsed.netloc}",
+        f"- Email: [Add your contact email here]",
         "",
     ])
 

@@ -336,7 +336,13 @@ def flowaccount_api(method, endpoint, data=None):
     else:
         raise ValueError(f"Unsupported method: {method}")
 
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+    except requests.exceptions.HTTPError as e:
+        error_detail = response.text[:500] if response.text else "No response body"
+        raise RuntimeError(
+            f"FlowAccount API error {response.status_code} on {method} {endpoint}: {error_detail}"
+        ) from e
     return response.json()
 ```
 

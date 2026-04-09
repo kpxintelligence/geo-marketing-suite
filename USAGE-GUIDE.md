@@ -28,7 +28,7 @@ git clone git@github.com:ballbadboy/geo-marketing-suite.git ~/.claude/skills-rep
 cp -R ~/.claude/skills-repo/* ~/.claude/skills/
 
 # ติดตั้ง Python dependencies
-pip install reportlab requests
+pip install reportlab requests beautifulsoup4 lxml
 ```
 
 ### 1.2 ตั้งค่า API Keys

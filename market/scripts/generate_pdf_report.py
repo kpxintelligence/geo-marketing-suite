@@ -741,7 +741,7 @@ def main():
     input_file = args[0]
     output_file = args[1] if len(args) > 1 else "MARKETING-REPORT.pdf"
 
-    with open(input_file, "r") as f:
+    with open(input_file, "r", encoding="utf-8") as f:
         data = json.load(f)
 
     if not isinstance(data, dict):

@@ -1,0 +1,695 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1775712839134,
+  "projectRoot": "/Users/ballbadboy/Desktop/projectX/GEO",
+  "techStack": {
+    "languages": [],
+    "frameworks": [],
+    "packageManager": null,
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": null,
+    "testCommand": null,
+    "lintCommand": null,
+    "devCommand": null,
+    "scripts": {}
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "_evolution": {
+      "path": "_evolution",
+      "purpose": null,
+      "fileCount": 2,
+      "lastAccessed": 1775712839120,
+      "keyFiles": [
+        "changelog.md",
+        "memory.md"
+      ]
+    },
+    "agency-automations": {
+      "path": "agency-automations",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839121,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "client-manager": {
+      "path": "client-manager",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839121,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "discord-notifications": {
+      "path": "discord-notifications",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839121,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "flowaccount-billing": {
+      "path": "flowaccount-billing",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839121,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo": {
+      "path": "geo",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839122,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-audit": {
+      "path": "geo-audit",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839122,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-brand-mentions": {
+      "path": "geo-brand-mentions",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839123,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-citability": {
+      "path": "geo-citability",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839123,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-competitor": {
+      "path": "geo-competitor",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839123,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-content": {
+      "path": "geo-content",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839123,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-content-writer": {
+      "path": "geo-content-writer",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839123,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-crawlers": {
+      "path": "geo-crawlers",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-llmstxt": {
+      "path": "geo-llmstxt",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-monitor": {
+      "path": "geo-monitor",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-multilang": {
+      "path": "geo-multilang",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-onboarding": {
+      "path": "geo-onboarding",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-platform-optimizer": {
+      "path": "geo-platform-optimizer",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-rag": {
+      "path": "geo-rag",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-report": {
+      "path": "geo-report",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-report-pdf": {
+      "path": "geo-report-pdf",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839124,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-schema": {
+      "path": "geo-schema",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo-technical": {
+      "path": "geo-technical",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "implementation-orchestrator": {
+      "path": "implementation-orchestrator",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "knowledge": {
+      "path": "knowledge",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "README.md"
+      ]
+    },
+    "knowledge-updater": {
+      "path": "knowledge-updater",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market": {
+      "path": "market",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839125,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-ads": {
+      "path": "market-ads",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-audit": {
+      "path": "market-audit",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-brand": {
+      "path": "market-brand",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-competitors": {
+      "path": "market-competitors",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-copy": {
+      "path": "market-copy",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-emails": {
+      "path": "market-emails",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-funnel": {
+      "path": "market-funnel",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839126,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-landing": {
+      "path": "market-landing",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-launch": {
+      "path": "market-launch",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-onboarding": {
+      "path": "market-onboarding",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-proposal": {
+      "path": "market-proposal",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-report": {
+      "path": "market-report",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-report-pdf": {
+      "path": "market-report-pdf",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-seo": {
+      "path": "market-seo",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "market-social": {
+      "path": "market-social",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839127,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "skill-evolution": {
+      "path": "skill-evolution",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839128,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "slack-notifications": {
+      "path": "slack-notifications",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775712839128,
+      "keyFiles": [
+        "SKILL.md"
+      ]
+    },
+    "geo/scripts": {
+      "path": "geo/scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 6,
+      "lastAccessed": 1775712839128,
+      "keyFiles": [
+        "brand_scanner.py",
+        "citability_scorer.py",
+        "fetch_page.py"
+      ]
+    },
+    "geo-rag/scripts": {
+      "path": "geo-rag/scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 1,
+      "lastAccessed": 1775712839129,
+      "keyFiles": [
+        "rag_loader.py"
+      ]
+    },
+    "market/scripts": {
+      "path": "market/scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 4,
+      "lastAccessed": 1775712839130,
+      "keyFiles": [
+        "analyze_page.py",
+        "competitor_scanner.py",
+        "generate_pdf_report.py"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "",
+      "accessCount": 20,
+      "lastAccessed": 1775714047413,
+      "type": "directory"
+    },
+    {
+      "path": "geo-audit/SKILL.md",
+      "accessCount": 10,
+      "lastAccessed": 1775715547686,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 8,
+      "lastAccessed": 1775715548961,
+      "type": "file"
+    },
+    {
+      "path": "geo/SKILL.md",
+      "accessCount": 7,
+      "lastAccessed": 1775715033564,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/fetch_page.py",
+      "accessCount": 5,
+      "lastAccessed": 1775715351524,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/generate_pdf_report.py",
+      "accessCount": 5,
+      "lastAccessed": 1775715353002,
+      "type": "file"
+    },
+    {
+      "path": "flowaccount-billing/SKILL.md",
+      "accessCount": 5,
+      "lastAccessed": 1775715407499,
+      "type": "file"
+    },
+    {
+      "path": "market/SKILL.md",
+      "accessCount": 5,
+      "lastAccessed": 1775715495914,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/brand_scanner.py",
+      "accessCount": 4,
+      "lastAccessed": 1775715347571,
+      "type": "file"
+    },
+    {
+      "path": "market/scripts/generate_pdf_report.py",
+      "accessCount": 4,
+      "lastAccessed": 1775715368386,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/llmstxt_generator.py",
+      "accessCount": 4,
+      "lastAccessed": 1775715508644,
+      "type": "file"
+    },
+    {
+      "path": "USAGE-GUIDE.md",
+      "accessCount": 4,
+      "lastAccessed": 1775715556491,
+      "type": "file"
+    },
+    {
+      "path": "_evolution/memory.md",
+      "accessCount": 3,
+      "lastAccessed": 1775712925572,
+      "type": "file"
+    },
+    {
+      "path": "_evolution/changelog.md",
+      "accessCount": 2,
+      "lastAccessed": 1775712910329,
+      "type": "file"
+    },
+    {
+      "path": "client-manager/SKILL.md",
+      "accessCount": 2,
+      "lastAccessed": 1775713669852,
+      "type": "file"
+    },
+    {
+      "path": "agency-automations/SKILL.md",
+      "accessCount": 2,
+      "lastAccessed": 1775713671018,
+      "type": "file"
+    },
+    {
+      "path": "_evolution/lessons/lessons-index.md",
+      "accessCount": 1,
+      "lastAccessed": 1775712873028,
+      "type": "file"
+    },
+    {
+      "path": "geo-onboarding/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713139678,
+      "type": "file"
+    },
+    {
+      "path": "geo-rag/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713670864,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/citability_scorer.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713683231,
+      "type": "file"
+    },
+    {
+      "path": "geo/scripts/thai_fonts.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713684197,
+      "type": "file"
+    },
+    {
+      "path": "geo-rag/scripts/rag_loader.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713684717,
+      "type": "file"
+    },
+    {
+      "path": "market/scripts/analyze_page.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713687005,
+      "type": "file"
+    },
+    {
+      "path": "market/scripts/competitor_scanner.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713687206,
+      "type": "file"
+    },
+    {
+      "path": "market/scripts/social_calendar.py",
+      "accessCount": 1,
+      "lastAccessed": 1775713687791,
+      "type": "file"
+    },
+    {
+      "path": "slack-notifications/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713727075,
+      "type": "file"
+    },
+    {
+      "path": "discord-notifications/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713727512,
+      "type": "file"
+    },
+    {
+      "path": "market-report-pdf/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713739554,
+      "type": "file"
+    },
+    {
+      "path": "knowledge-updater/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713740511,
+      "type": "file"
+    },
+    {
+      "path": "market-launch/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713741655,
+      "type": "file"
+    },
+    {
+      "path": "market-proposal/SKILL.md",
+      "accessCount": 1,
+      "lastAccessed": 1775713741737,
+      "type": "file"
+    },
+    {
+      "path": "geo/agents/geo-ai-visibility.md",
+      "accessCount": 1,
+      "lastAccessed": 1775714079973,
+      "type": "file"
+    },
+    {
+      "path": "geo/agents/geo-platform-analysis.md",
+      "accessCount": 1,
+      "lastAccessed": 1775714089433,
+      "type": "file"
+    },
+    {
+      "path": "geo/agents/geo-technical.md",
+      "accessCount": 1,
+      "lastAccessed": 1775714100468,
+      "type": "file"
+    },
+    {
+      "path": "geo/agents/geo-content.md",
+      "accessCount": 1,
+      "lastAccessed": 1775714110668,
+      "type": "file"
+    },
+    {
+      "path": "geo/agents/geo-schema.md",
+      "accessCount": 1,
+      "lastAccessed": 1775714121649,
+      "type": "file"
+    },
+    {
+      "path": "_evolution/auto-learn.md",
+      "accessCount": 1,
+      "lastAccessed": 1775715418071,
+      "type": "file"
+    },
+    {
+      "path": "_evolution/engagement-counter.md",
+      "accessCount": 1,
+      "lastAccessed": 1775715421292,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

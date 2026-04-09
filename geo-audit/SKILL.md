@@ -22,14 +22,33 @@ Traditional SEO optimizes for search engine rankings. GEO optimizes for AI citat
 
 ---
 
+## Audit Modes
+
+| Flag | Pages Crawled | Brand Mentions | เหมาะสำหรับ |
+|---|---|---|---|
+| `/geo audit <url>` | **15 pages** (default) | ❌ ข้าม | งานทั่วไป — เร็ว |
+| `/geo audit <url> --deep` | 50 pages | ❌ ข้าม | audit ละเอียด |
+| `/geo audit <url> --brands` | 15 pages | ✅ รวม | ต้องการ brand analysis |
+| `/geo audit <url> --full` | 50 pages | ✅ รวม | deliverable ลูกค้าใหญ่ |
+
+> **ค่า default เปลี่ยนจาก 50 → 15 หน้า** เพราะ 80% ของ GEO issues พบในหน้าแรก 10-15 หน้า
+
+---
+
 ## Audit Workflow
 
 ### Phase 1: Discovery and Reconnaissance
 
-**Step 1: Fetch Homepage and Detect Business Type**
+**Step 1: Fetch Homepage + robots.txt + llms.txt (3 requests พร้อมกัน)**
 
-1. Use WebFetch to retrieve the homepage at the provided URL.
-2. Extract the following signals:
+1. Fetch **3 URLs พร้อมกันทันที** (parallel):
+   - `<url>` — homepage HTML
+   - `<url>/robots.txt` — AI crawler access
+   - `<url>/llms.txt` — llms.txt presence
+
+2. **ทันทีที่ homepage พร้อม** → Launch Subagent 3 (geo-technical) และ Subagent 5 (geo-schema) ก่อนเลย ไม่ต้องรอ Phase 1 เสร็จ เพราะ 2 subagents นี้ต้องการแค่ homepage + robots.txt + llms.txt
+
+3. Extract signals จาก homepage:
    - Page title, meta description, H1 heading
    - Navigation menu items (reveals site structure)
    - Footer content (reveals business info, location, legal pages)
@@ -53,19 +72,24 @@ Traditional SEO optimizes for search engine rankings. GEO optimizes for AI citat
 
 **Step 2: Crawl Sitemap and Internal Links**
 
-1. Attempt to fetch `/sitemap.xml` and `/sitemap_index.xml`.
-2. If sitemap exists, extract up to 50 unique page URLs prioritized by:
-   - Homepage (always include)
+1. Fetch `/sitemap.xml` และ `/sitemap_index.xml` พร้อมกัน (parallel)
+2. สร้าง URL list โดย priority:
+   - Homepage (เสร็จแล้วจาก Step 1)
    - Top-level navigation pages
-   - High-value pages (pricing, about, contact, key service/product pages)
-   - Blog posts (sample 5-10 most recent)
+   - High-value pages (pricing, about, contact, services)
+   - Blog posts (sample 3-5 ล่าสุด)
    - Category/landing pages
-3. If no sitemap exists, crawl internal links from the homepage:
-   - Extract all `<a href>` links pointing to the same domain
-   - Follow up to 2 levels deep
-   - Prioritize pages linked from main navigation
-4. Respect `robots.txt` directives -- do not fetch disallowed paths.
-5. Enforce a maximum of 50 pages and a 30-second timeout per fetch.
+3. หน้าสูงสุด: **15 หน้า** (default) / 50 หน้า (ถ้ามี `--deep` หรือ `--full`)
+4. **Fetch แบบ batch parallel — 5 หน้าพร้อมกัน** รอ batch เสร็จแล้ว fetch batch ถัดไป
+5. Rate limit: **0.3 วินาทีระหว่าง batch** (ไม่ใช่ 1 วินาทีต่อหน้า)
+6. Timeout: 15 วินาที/หน้า (ลดจาก 30)
+7. Respect `robots.txt` เสมอ — skip disallowed paths ทันที
+
+**ตัวอย่างเวลาที่ประหยัดได้:**
+| | เดิม (sequential) | ใหม่ (parallel batch) |
+|---|---|---|
+| 15 หน้า | ~18 วินาที | ~4 วินาที |
+| 50 หน้า | ~55 วินาที | ~12 วินาที |
 
 **Step 3: Collect Page-Level Data**
 
@@ -84,19 +108,25 @@ For each page in the crawl set, record:
 
 ### Phase 2: Parallel Subagent Delegation
 
-Delegate analysis to 5 specialized subagents. Each subagent operates on the collected page data and produces a category score (0-100) plus findings.
+**Launch timing (สำคัญมาก):**
+- **Subagent 3 + 5** → Launch ทันทีหลัง Step 1 เสร็จ (homepage + robots.txt + llms.txt) — ไม่รอ Phase 1 ทั้งหมด
+- **Subagent 1 + 4** → Launch หลัง batch แรก (5 หน้า) fetch เสร็จ
+- **Subagent 2** → Launch เฉพาะเมื่อมี `--brands` หรือ `--full` flag เท่านั้น
+
+แต่ละ subagent produce category score (0-100) + findings:
 
 **Subagent 1: AI Citability Analysis (geo-citability)**
 - Analyze content blocks for quotability by AI systems
 - Score passage self-containment, answer block quality, statistical density
 - Identify high-value pages that could be reformatted for better AI citation
 
-**Subagent 2: Platform & Brand Analysis (geo-brand-mentions)**
+**Subagent 2: Platform & Brand Analysis (geo-brand-mentions) — `--brands` / `--full` only**
 - Check brand presence across YouTube, Reddit, Wikipedia, LinkedIn
 - Assess third-party mention volume and sentiment
 - Score brand authority signals that AI models use for entity recognition
+- ⚠️ **ข้าม by default** เพราะต้อง fetch external sites (ช้า) — ถ้าข้าม ใช้ score 50/100 เป็น placeholder พร้อมหมายเหตุ "Run `/geo brands <url>` for full analysis"
 
-**Subagent 3: Technical GEO Infrastructure (geo-crawlers + geo-llmstxt)**
+**Subagent 3: Technical GEO Infrastructure (geo-crawlers + geo-llmstxt) — Launch early**
 - Analyze robots.txt for AI crawler access
 - Check for llms.txt presence and quality
 - Verify meta tags, headers, and technical accessibility for AI systems
@@ -108,7 +138,7 @@ Delegate analysis to 5 specialized subagents. Each subagent operates on the coll
 - Assess content freshness, depth, and originality
 - Verify "About" page quality and team credentials
 
-**Subagent 5: Schema & Structured Data (geo-schema)**
+**Subagent 5: Schema & Structured Data (geo-schema) — Launch early**
 - Validate all schema.org markup
 - Check for GEO-critical schema types (FAQ, HowTo, Organization, Product, Article)
 - Assess schema completeness and accuracy
@@ -299,10 +329,13 @@ Generate a file called `GEO-AUDIT-REPORT.md` with the following structure:
 
 ## Quality Gates
 
-- **Page Limit:** Never crawl more than 50 pages per audit. Prioritize high-value pages.
-- **Timeout:** 30-second maximum per page fetch. Skip pages that exceed this.
+- **Page Limit:** Default **15 pages**. Use `--deep` or `--full` for 50 pages.
+- **Batch Fetch:** 5 pages พร้อมกัน, รอ batch เสร็จก่อน batch ถัดไป
+- **Timeout:** **15-second** maximum per page fetch (ลดจาก 30). Skip pages that exceed this.
 - **Robots.txt:** Always check and respect robots.txt before crawling. Note any AI-specific directives.
-- **Rate Limiting:** Wait at least 1 second between page fetches to avoid overloading the server.
+- **Rate Limiting:** **0.3 seconds between batches** (ไม่ใช่ 1 วินาทีต่อหน้า).
+- **Early Launch:** Subagents 3+5 launch ทันทีหลัง homepage ready — ไม่รอ full crawl
+- **Brand Mentions:** ข้าม by default — รันแยกด้วย `/geo brands <url>` หรือใช้ `--brands` / `--full`
 - **Error Handling:** Log failed fetches but continue the audit. Report fetch failures in the appendix.
 - **Content Type:** Only analyze HTML pages. Skip PDFs, images, and other binary content.
 - **Deduplication:** Canonicalize URLs before crawling. Skip duplicate content (e.g., HTTP vs HTTPS, www vs non-www, trailing slashes).

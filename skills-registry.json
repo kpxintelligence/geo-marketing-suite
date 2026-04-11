@@ -1,0 +1,133 @@
+{
+  "version": "2.0",
+  "updated": "2026-04-11",
+  "skills_dir": "~/.claude/skills",
+  "repos_dir": "~/.skills",
+  "categories": {
+    "geo": {
+      "description": "GEO — ปรับเว็บให้ AI แนะนำ",
+      "source": "built-in",
+      "skills": [
+        "geo", "geo-audit", "geo-onboarding", "geo-citability", "geo-crawlers",
+        "geo-llmstxt", "geo-schema", "geo-technical", "geo-content",
+        "geo-brand-mentions", "geo-platform-optimizer", "geo-competitor",
+        "geo-content-writer", "geo-monitor", "geo-multilang", "geo-rag",
+        "geo-report", "geo-report-pdf", "geo-quick"
+      ]
+    },
+    "marketing": {
+      "description": "Marketing — การตลาดดิจิทัลจาก GEO-Marketing-Suite",
+      "source": "built-in",
+      "skills": [
+        "market", "market-audit", "market-onboarding", "market-ads",
+        "market-brand", "market-competitors", "market-copy", "market-emails",
+        "market-funnel", "market-landing", "market-launch", "market-proposal",
+        "market-report", "market-report-pdf", "market-seo", "market-social"
+      ]
+    },
+    "seo": {
+      "description": "SEO — Traditional SEO เชิงลึก",
+      "source": "coreyhaines31/marketingskills",
+      "repo": "~/.skills/marketing-skills",
+      "skills": [
+        "seo-audit-detailed", "ai-seo", "programmatic-seo",
+        "schema-markup", "site-architecture"
+      ]
+    },
+    "content": {
+      "description": "Content — เนื้อหาและ Copy",
+      "source": "coreyhaines31/marketingskills",
+      "repo": "~/.skills/marketing-skills",
+      "skills": [
+        "content-strategy", "copywriting", "copy-editing",
+        "ad-creative", "social-content"
+      ]
+    },
+    "email": {
+      "description": "Email — อีเมลและ Outreach",
+      "source": "coreyhaines31/marketingskills",
+      "repo": "~/.skills/marketing-skills",
+      "skills": [
+        "cold-email", "email-sequence", "lead-magnets"
+      ]
+    },
+    "cro": {
+      "description": "CRO — เพิ่ม Conversion",
+      "source": "coreyhaines31/marketingskills",
+      "repo": "~/.skills/marketing-skills",
+      "skills": [
+        "page-cro", "signup-flow-cro", "form-cro", "popup-cro",
+        "onboarding-cro", "paywall-upgrade-cro", "ab-test-setup"
+      ]
+    },
+    "strategy": {
+      "description": "Strategy — กลยุทธ์และวิจัย",
+      "source": "coreyhaines31/marketingskills",
+      "repo": "~/.skills/marketing-skills",
+      "skills": [
+        "competitor-alternatives", "customer-research", "marketing-psychology",
+        "marketing-ideas", "pricing-strategy", "launch-strategy",
+        "referral-program", "churn-prevention", "community-marketing",
+        "free-tool-strategy", "revops", "sales-enablement",
+        "analytics-tracking", "product-marketing-context", "paid-ads"
+      ]
+    },
+    "web-quality": {
+      "description": "Web Quality — คุณภาพเว็บจาก Addy Osmani",
+      "source": "addyosmani/web-quality-skills",
+      "repo": "~/.skills/web-quality-skills",
+      "skills": [
+        "accessibility-audit", "seo-web-quality", "core-web-vitals",
+        "performance-audit", "web-quality-audit"
+      ]
+    },
+    "crawlers": {
+      "description": "Crawlers — Crawl และ Scrape เว็บ",
+      "source": "firecrawl/cli",
+      "repo": "~/.skills/firecrawl-cli",
+      "skills": [
+        "firecrawl-agent", "firecrawl-scrape", "firecrawl-search",
+        "firecrawl-crawl", "firecrawl-map"
+      ]
+    },
+    "design": {
+      "description": "Design — ดึง Design System",
+      "source": "arvindrk/extract-design-system",
+      "repo": "~/.skills/extract-design-system",
+      "skills": ["extract-design-system"]
+    },
+    "knowledge": {
+      "description": "Knowledge Base — เก็บข้อมูล",
+      "source": "multiple",
+      "skills": [
+        "obsidian-cli", "obsidian-markdown", "notion-api"
+      ]
+    },
+    "hybrid": {
+      "description": "Hybrid — สร้างเอง",
+      "source": "custom",
+      "skills": ["seo-geo-hybrid"]
+    },
+    "agency": {
+      "description": "Agency Operations — บริหาร agency",
+      "source": "built-in",
+      "skills": [
+        "client-manager", "implementation-orchestrator", "skill-evolution",
+        "slack-notifications", "discord-notifications",
+        "flowaccount-billing", "agency-automations"
+      ]
+    }
+  },
+  "integrations": {
+    "description": "Ads API Integrations — ควบคุมโฆษณาและ analytics",
+    "files": {
+      "google-ads": "tools/integrations/google-ads.md",
+      "meta-ads": "tools/integrations/meta-ads.md",
+      "ga4": "tools/integrations/ga4.md",
+      "linkedin-ads": "tools/integrations/linkedin-ads.md",
+      "google-search-console": "tools/integrations/google-search-console.md",
+      "stripe": "tools/integrations/stripe.md",
+      "composio": "tools/integrations/composio.md"
+    }
+  }
+}

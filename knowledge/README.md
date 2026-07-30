@@ -7,6 +7,7 @@ Domain-specific knowledge for GEO + Marketing agency operations.
 - `beauty-aesthetics/` — คลินิกความงาม (Beauty/Aesthetic Clinics)
 - `hotels-tourism/` — โรงแรม, ท่องเที่ยว (Hotels, Tourism)
 - `real-estate/` — อสังหาริมทรัพย์ (Real Estate, Property)
+- `furniture-retail/` — เฟอร์นิเจอร์ (Furniture retail, e-commerce, showroom, custom-made)
 
 ## GEO/SEO Knowledge
 - `geo-seo/` — Latest GEO strategies, AI search optimization, platform-specific guides

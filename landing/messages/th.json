@@ -1,0 +1,221 @@
+{
+  "nav": {
+    "services": "บริการ",
+    "how": "วิธีทำงาน",
+    "cases": "ลูกค้า",
+    "pricing": "ราคา",
+    "signin": "เข้าสู่ระบบ",
+    "freeAudit": "Free Audit"
+  },
+  "hero": {
+    "chip": "Generative Engine Optimization",
+    "headline1": "Rank. Cite.",
+    "headline2": "Get found by AI.",
+    "description": "เราช่วยให้ธุรกิจของคุณถูกค้นพบโดย ChatGPT, Gemini และ Perplexity ไม่ใช่แค่ Google — พร้อม SEO 100/100, TTFB ต่ำกว่า 100ms, และ schema ที่ AI เข้าใจจริง.",
+    "primaryCta": "รับ Audit ฟรี",
+    "secondaryCta": "ดูวิธีทำงาน",
+    "stats": {
+      "ttfb": { "value": "96%", "label": "Faster TTFB" },
+      "seo": { "value": "100", "label": "SEO Score" },
+      "deploy": { "value": "5 วัน", "label": "Deploy time" }
+    },
+    "scroll": "Scroll"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "บริการที่ตั้งใจทำเพื่อ AI search",
+    "description": "งานทุกชิ้นออกแบบเพื่อให้ LLM อ่านและยกไปใช้ ไม่ใช่แค่ Google.",
+    "primaryTag": "Primary Service",
+    "items": {
+      "audit": {
+        "kicker": "CHATGPT · GEMINI · PERPLEXITY",
+        "title": "GEO Audit & Strategy",
+        "description": "สแกนเว็บทั้งหมด หาจุดที่ AI ยังอ่านไม่ออก ให้รายงาน 30+ หน้าพร้อมแผนลงมือ 90 วัน."
+      },
+      "schema": {
+        "kicker": "LLMS.TXT · CITABILITY · ENTITIES",
+        "title": "Schema & Structured Data",
+        "description": "สร้าง schema.org ที่ LLM ยกไปใช้จริง — LocalBusiness, FAQPage, Article, Product ครบระบบ."
+      },
+      "content": {
+        "kicker": "EEAT · TH + EN · DOMAIN-EXPERT",
+        "title": "AI-First Content",
+        "description": "เขียนบทความที่ AI citation ชอบ — มี entity, source, author bio ครบ ถูกหยิบไปอ้างในคำตอบ AI."
+      },
+      "monitor": {
+        "kicker": "BRAND MENTIONS · SHARE OF VOICE",
+        "title": "Citation Monitoring",
+        "description": "ติดตามทุกสัปดาห์ว่า ChatGPT/Gemini/Perplexity พูดถึงแบรนด์คุณแค่ไหน เทียบคู่แข่ง."
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "Process",
+    "title": "Predictable. Shippable. Measurable.",
+    "description": "4 สเต็ปที่ทำซ้ำได้ทุก project — ไม่มี ‘รอเอเจนซี่กลับมาตอบ’",
+    "steps": {
+      "discover": "เช็คเว็บของคุณด้วย GEO audit 35 จุด — ดูว่า AI มองเห็นอะไร หาย entity ไหน schema ไหนขาด",
+      "architect": "ออกแบบ information architecture + llms.txt + schema blueprint ให้ LLM เข้าใจธุรกิจคุณใน 1 ครั้ง",
+      "ship": "แก้โค้ด เขียนบทความ deploy schema ภายใน 2 สัปดาห์ — ทุกอย่าง version-controlled, deploy ซ้ำได้",
+      "monitor": "ติดตามทุกสัปดาห์ว่า ChatGPT พูดถึงคุณแค่ไหน ปรับ schema + content ต่อตามข้อมูลจริง"
+    }
+  },
+  "cases": {
+    "eyebrow": "Case Studies",
+    "title": "ผลลัพธ์จริงที่วัดได้ ไม่ใช่ report สวย ๆ",
+    "description": "งานที่เราทำมาแล้ว — anonymized. ถ้าอยากเห็น raw data + ก่อน/หลัง ทักมาคุย.",
+    "items": {
+      "hospital": {
+        "industry": "Hospital Group · Bangkok",
+        "headline": "ถูก ChatGPT อ้างเป็น ‘โรงพยาบาลหลัก’ ในภูมิภาค",
+        "narrative": "เครือโรงพยาบาลใหญ่ที่มีปัญหา AI ไม่พูดถึง แม้จะ rank หน้า 1 บน Google. เราทำ GEO audit 35 จุด + schema 6 แบบ + เขียน EEAT content 12 บทความภายใน 30 วัน."
+      },
+      "nursing": {
+        "industry": "Nursing Home · Greater Bangkok",
+        "headline": "TTFB 2.3s → 96ms · Lead cost ลด 42%",
+        "narrative": "เจ้าของบอกว่า ‘จ่ายเอเจนซี่มา 2 ปีแต่ไม่มีผลวัดได้’. เรารื้อ infra (Cloudflare + cache), ทำ schema LocalBusiness + NursingHome, เขียน 8 บทความใหม่, ปรับ Google Ads ทั้ง account."
+      },
+      "wellness": {
+        "industry": "Premium Wellness · Phuket",
+        "headline": "Schema แบบที่ Perplexity ยกไปใช้จริงทุก query",
+        "narrative": "Clinic ระดับพรีเมียมที่มีแบรนด์แข็ง แต่ AI ยังหา entity ไม่เจอ. เราสร้าง knowledge graph + llms.txt + FAQ schema — Perplexity ยกไปใช้ใน answer 78% ของ query ที่เจาะ."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "ราคาโปร่งใส ไม่มี retainer ซ่อน",
+    "description": "จ่ายเท่าที่เห็นผล — ไม่มีกินค่าหัวคิวรายเดือนโดยไม่สร้าง value.",
+    "footnote": "ทุก plan รวม · TRANSPARENT REPORTING · NO LOCK-IN · DATA OWNERSHIP 100% ของคุณ",
+    "plans": {
+      "free": {
+        "kicker": "Starter",
+        "name": "Free Audit",
+        "price": "฿0",
+        "priceNote": "ครั้งเดียว · ไม่ผูกมัด",
+        "description": "สแกนเว็บคุณ 35 จุดให้ฟรี — รายงาน 15 หน้า + แผน 90 วันไว้เลือกจะทำเองหรือให้เราทำ.",
+        "features": [
+          "GEO scan 35 checkpoints",
+          "Schema gap report",
+          "Citation baseline (ChatGPT/Gemini/Perplexity)",
+          "Top 10 quick wins"
+        ],
+        "cta": "รับ Audit ฟรี"
+      },
+      "sprint": {
+        "kicker": "Most Popular",
+        "name": "Sprint",
+        "price": "฿89,000",
+        "priceNote": "/ 90-day project · จบในโปรเจ็ค ไม่กินรายเดือน",
+        "description": "สำหรับธุรกิจที่เบื่อจ่ายเอเจนซี่เดือนชนเดือน. เราลุยให้ครบภายใน 90 วัน — audit, schema, content, deploy.",
+        "features": [
+          "ทุกอย่างใน Free Audit",
+          "Schema deployment ครบระบบ",
+          "12 บทความ EEAT (TH+EN)",
+          "Performance tuning (target TTFB < 200ms)",
+          "Citation monitoring 90 วัน",
+          "Weekly sync call"
+        ],
+        "cta": "เริ่ม Sprint"
+      },
+      "enterprise": {
+        "kicker": "Enterprise",
+        "name": "Custom",
+        "price": "คุยกัน",
+        "priceNote": "",
+        "description": "สำหรับเครือโรงพยาบาล, แบรนด์ระดับประเทศ, multi-site. Scope + timeline + SLA กำหนดร่วมกัน.",
+        "features": [
+          "Multi-site GEO architecture",
+          "Dedicated knowledge graph",
+          "Custom LLM fine-tuning",
+          "On-premise deploy option",
+          "SLA + dedicated team",
+          "Quarterly board-ready report"
+        ],
+        "cta": "คุยกับทีม"
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "คำถามที่เจ้าของธุรกิจถามบ่อย",
+    "description": "ไม่เจอคำตอบ? ส่งคำถามมาได้เลย — ตอบภายใน 24 ชม.",
+    "items": [
+      {
+        "q": "GEO ต่างกับ SEO ปกติยังไง?",
+        "a": "SEO คือทำให้ Google หาเจอ — GEO (Generative Engine Optimization) คือทำให้ ChatGPT, Gemini, Perplexity หยิบแบรนด์คุณไป ‘อ้างอิง’ ในคำตอบ. คนค้นหาน้อยลง ใช้ AI ถามมากขึ้น ถ้า AI ไม่รู้จักคุณ = คุณหายไปจากตลาด."
+      },
+      {
+        "q": "AI จริง ๆ พูดถึงแบรนด์เราเหรอ? พิสูจน์ได้ไหม?",
+        "a": "ได้ — เรา monitor citation จาก ChatGPT, Gemini, Perplexity ทุกสัปดาห์ มี dashboard ให้ดู share of voice เทียบคู่แข่ง. ใน Free Audit เราให้ baseline report ก่อนเริ่มงาน."
+      },
+      {
+        "q": "ทำไมไม่ขายเป็น retainer รายเดือน?",
+        "a": "เพราะเราเชื่อว่า retainer แบบกินรายเดือนโดยไม่วัดผลทำให้เอเจนซี่ขี้เกียจ. เรา scope ให้จบใน 90 วัน มี deliverable ชัด ถ้าต่อสัญญาก็ต่อเพราะเห็นผลจริง ไม่ใช่เพราะ ‘ติดแล้วออกไม่ได้’."
+      },
+      {
+        "q": "ต้องเข้าใจ tech ขนาดไหนถึงทำงานด้วยกันได้?",
+        "a": "ไม่ต้องเข้าใจเลย. เราออกแบบให้เจ้าของบริษัทที่ไม่มี CTO, ไม่มี dev in-house ใช้ได้. ทุก deliverable มี plain-language report + handoff doc ที่แม้ทีมคุณไม่เคยเห็นโค้ดก็ต่อได้."
+      },
+      {
+        "q": "ถ้าผลไม่ออกตามที่คาดล่ะ?",
+        "a": "เรา scope target ร่วมกันก่อนเริ่ม (เช่น TTFB ต่ำกว่า X, citation เพิ่มกี่ %). ถ้าถึงสิ้น sprint ไม่ถึง 70% ของเป้า เราทำงานต่อให้ฟรีจนถึงเป้า — เรามั่นใจเพราะเรา dogfood ทุก method กับธุรกิจตัวเอง."
+      },
+      {
+        "q": "ข้อมูลลูกค้าจะปลอดภัยแค่ไหน?",
+        "a": "Data ownership เป็นของคุณ 100%. เรา encrypt ทุกอย่าง, ไม่เก็บ credentials หลังจบงาน, ลูกค้าได้ repo + document ทั้งหมด. ไม่มี lock-in."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Ready to be cited?",
+    "headline1": "หยุดจ่ายเอเจนซี่รายเดือน",
+    "headline2": "เริ่มวัดผลที่ AI มองเห็น.",
+    "description": "รับ Audit ฟรี 15 หน้า ภายใน 72 ชม. — ไม่ต้องใส่บัตร ไม่ผูกมัด.",
+    "primaryCta": "รับ Audit ฟรี",
+    "secondaryCta": "คุยกับทีม",
+    "footnote": "RESPONSE TIME < 24H · NO CC REQUIRED · NO LOCK-IN"
+  },
+  "footer": {
+    "tagline": "Generative Engine Optimization สำหรับธุรกิจไทย. เขียน schema, สร้าง content ที่ AI citation, วัดผลจริง ทุกสัปดาห์.",
+    "location": "BANGKOK · BUILT FOR AI SEARCH ERA",
+    "copyright": "© 2026 GEO.AGENCY — ALL RIGHTS RESERVED",
+    "groups": {
+      "services": {
+        "heading": "Services",
+        "items": [
+          ["GEO Audit", "#services"],
+          ["Schema & Structured Data", "#services"],
+          ["AI-First Content", "#services"],
+          ["Citation Monitoring", "#services"]
+        ]
+      },
+      "company": {
+        "heading": "Company",
+        "items": [
+          ["How We Work", "#how"],
+          ["Case Studies", "#cases"],
+          ["Pricing", "#pricing"],
+          ["FAQ", "#faq"]
+        ]
+      },
+      "resources": {
+        "heading": "Resources",
+        "items": [
+          ["GEO Playbook (free)", "#"],
+          ["Schema cheatsheet", "#"],
+          ["Blog", "#"],
+          ["llms.txt spec", "/llms.txt"]
+        ]
+      },
+      "contact": {
+        "heading": "Contact",
+        "items": [
+          ["hello@geo.agency", "mailto:hello@geo.agency"],
+          ["LINE @geoagency", "#"],
+          ["Book a call", "#contact"]
+        ]
+      }
+    }
+  }
+}

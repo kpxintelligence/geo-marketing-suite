@@ -1,0 +1,221 @@
+{
+  "nav": {
+    "services": "Services",
+    "how": "How It Works",
+    "cases": "Case Studies",
+    "pricing": "Pricing",
+    "signin": "Sign in",
+    "freeAudit": "Free Audit"
+  },
+  "hero": {
+    "chip": "Generative Engine Optimization",
+    "headline1": "Rank. Cite.",
+    "headline2": "Get found by AI.",
+    "description": "We help your business get cited by ChatGPT, Gemini, and Perplexity — not just Google. SEO 100/100, TTFB under 100ms, and schema that AI actually understands.",
+    "primaryCta": "Get a free audit",
+    "secondaryCta": "See how it works",
+    "stats": {
+      "ttfb": { "value": "96%", "label": "Faster TTFB" },
+      "seo": { "value": "100", "label": "SEO Score" },
+      "deploy": { "value": "5 days", "label": "Deploy time" }
+    },
+    "scroll": "Scroll"
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Services purpose-built for AI search",
+    "description": "Every deliverable is designed for LLMs to read and cite — not just rank.",
+    "primaryTag": "Primary Service",
+    "items": {
+      "audit": {
+        "kicker": "CHATGPT · GEMINI · PERPLEXITY",
+        "title": "GEO Audit & Strategy",
+        "description": "Scan your entire site for AI blindspots. 30+ page report with a 90-day action plan."
+      },
+      "schema": {
+        "kicker": "LLMS.TXT · CITABILITY · ENTITIES",
+        "title": "Schema & Structured Data",
+        "description": "Ship schema.org that LLMs actually quote — LocalBusiness, FAQPage, Article, Product."
+      },
+      "content": {
+        "kicker": "EEAT · TH + EN · DOMAIN-EXPERT",
+        "title": "AI-First Content",
+        "description": "Write content AI loves to cite — entities, sources, author bios, all the EEAT signals."
+      },
+      "monitor": {
+        "kicker": "BRAND MENTIONS · SHARE OF VOICE",
+        "title": "Citation Monitoring",
+        "description": "Track weekly whether ChatGPT/Gemini/Perplexity mention your brand vs. competitors."
+      }
+    }
+  },
+  "how": {
+    "eyebrow": "Process",
+    "title": "Predictable. Shippable. Measurable.",
+    "description": "4 steps that repeat for every project — no ‘waiting for the agency to reply.’",
+    "steps": {
+      "discover": "35-point GEO audit — what AI sees, which entities are missing, which schema is absent.",
+      "architect": "Design information architecture + llms.txt + schema blueprint so LLMs get your business in one pass.",
+      "ship": "Code, content, schema deployed within 2 weeks. Everything version-controlled, redeployable.",
+      "monitor": "Weekly tracking of how ChatGPT cites you. Iterate schema + content based on real data."
+    }
+  },
+  "cases": {
+    "eyebrow": "Case Studies",
+    "title": "Real results, not pretty reports",
+    "description": "Work we’ve shipped — anonymized. Want raw data + before/after? Book a call.",
+    "items": {
+      "hospital": {
+        "industry": "Hospital Group · Bangkok",
+        "headline": "Cited by ChatGPT as the region’s ‘primary hospital’",
+        "narrative": "Large hospital group invisible to AI despite ranking page 1 on Google. We ran 35-point GEO audit + 6 schema types + 12 EEAT articles in 30 days."
+      },
+      "nursing": {
+        "industry": "Nursing Home · Greater Bangkok",
+        "headline": "TTFB 2.3s → 96ms · Lead cost down 42%",
+        "narrative": "Owner said ‘I’ve paid an agency 2 years with no measurable result.’ We rebuilt infra (Cloudflare + cache), shipped LocalBusiness + NursingHome schema, wrote 8 new articles, rebuilt the Google Ads account."
+      },
+      "wellness": {
+        "industry": "Premium Wellness · Phuket",
+        "headline": "Schema Perplexity actually quotes every query",
+        "narrative": "Premium clinic with strong brand but invisible entities. We built a knowledge graph + llms.txt + FAQ schema — Perplexity now cites 78% of target queries."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Transparent pricing. No hidden retainer.",
+    "description": "Pay for outcomes — not monthly rent-seeking.",
+    "footnote": "ALL PLANS INCLUDE · TRANSPARENT REPORTING · NO LOCK-IN · 100% DATA OWNERSHIP",
+    "plans": {
+      "free": {
+        "kicker": "Starter",
+        "name": "Free Audit",
+        "price": "$0",
+        "priceNote": "One-time · No commitment",
+        "description": "We scan your site against 35 checkpoints — 15-page report + 90-day plan you can execute yourself or with us.",
+        "features": [
+          "GEO scan 35 checkpoints",
+          "Schema gap report",
+          "Citation baseline (ChatGPT/Gemini/Perplexity)",
+          "Top 10 quick wins"
+        ],
+        "cta": "Get Free Audit"
+      },
+      "sprint": {
+        "kicker": "Most Popular",
+        "name": "Sprint",
+        "price": "$2,500",
+        "priceNote": "/ 90-day project · Ends when project ends",
+        "description": "For businesses tired of month-on-month agency bills. We ship everything in 90 days — audit, schema, content, deploy.",
+        "features": [
+          "Everything in Free Audit",
+          "Full schema deployment",
+          "12 EEAT articles (TH+EN)",
+          "Performance tuning (target TTFB < 200ms)",
+          "90-day citation monitoring",
+          "Weekly sync call"
+        ],
+        "cta": "Start Sprint"
+      },
+      "enterprise": {
+        "kicker": "Enterprise",
+        "name": "Custom",
+        "price": "Let’s talk",
+        "priceNote": "",
+        "description": "For hospital groups, national brands, multi-site. Scope + timeline + SLA set together.",
+        "features": [
+          "Multi-site GEO architecture",
+          "Dedicated knowledge graph",
+          "Custom LLM fine-tuning",
+          "On-premise deploy option",
+          "SLA + dedicated team",
+          "Quarterly board-ready report"
+        ],
+        "cta": "Talk to sales"
+      }
+    }
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions owners ask us",
+    "description": "Didn’t find your answer? Email us — we reply within 24h.",
+    "items": [
+      {
+        "q": "How is GEO different from regular SEO?",
+        "a": "SEO gets Google to find you — GEO (Generative Engine Optimization) gets ChatGPT, Gemini, and Perplexity to quote you in their answers. As fewer people search and more people ask AI, being invisible to AI means being invisible to the market."
+      },
+      {
+        "q": "Does AI really mention brands? Can you prove it?",
+        "a": "Yes. We monitor citations from ChatGPT, Gemini, Perplexity weekly with a dashboard showing share of voice vs. competitors. Your Free Audit includes a baseline report before we start."
+      },
+      {
+        "q": "Why don’t you charge a monthly retainer?",
+        "a": "Because month-on-month retainers without measurable results make agencies lazy. We scope everything into a 90-day sprint with clear deliverables. If you renew, it’s because you saw real results — not because you’re stuck."
+      },
+      {
+        "q": "How technical do I need to be?",
+        "a": "Not at all. We design for owners without a CTO or in-house dev. Every deliverable has plain-language reports + handoff docs your team can continue without touching code."
+      },
+      {
+        "q": "What if results don’t match expectations?",
+        "a": "We scope targets together up front (TTFB < X, citations up Y%). If we don’t hit 70% of target by end of sprint, we keep working for free until we do. We’re confident because we dogfood every method on our own business."
+      },
+      {
+        "q": "How safe is my data?",
+        "a": "You own 100% of your data. We encrypt everything, don’t retain credentials after the engagement, and you receive the full repo + documentation. No lock-in."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Ready to be cited?",
+    "headline1": "Stop paying monthly agency bills.",
+    "headline2": "Start measuring what AI sees.",
+    "description": "Get a free 15-page audit within 72 hours — no card required, no lock-in.",
+    "primaryCta": "Get Free Audit",
+    "secondaryCta": "Talk to sales",
+    "footnote": "RESPONSE TIME < 24H · NO CC REQUIRED · NO LOCK-IN"
+  },
+  "footer": {
+    "tagline": "Generative Engine Optimization for Thai businesses. Schema, AI-citable content, real measurable wins — every week.",
+    "location": "BANGKOK · BUILT FOR AI SEARCH ERA",
+    "copyright": "© 2026 GEO.AGENCY — ALL RIGHTS RESERVED",
+    "groups": {
+      "services": {
+        "heading": "Services",
+        "items": [
+          ["GEO Audit", "#services"],
+          ["Schema & Structured Data", "#services"],
+          ["AI-First Content", "#services"],
+          ["Citation Monitoring", "#services"]
+        ]
+      },
+      "company": {
+        "heading": "Company",
+        "items": [
+          ["How We Work", "#how"],
+          ["Case Studies", "#cases"],
+          ["Pricing", "#pricing"],
+          ["FAQ", "#faq"]
+        ]
+      },
+      "resources": {
+        "heading": "Resources",
+        "items": [
+          ["GEO Playbook (free)", "#"],
+          ["Schema cheatsheet", "#"],
+          ["Blog", "#"],
+          ["llms.txt spec", "/llms.txt"]
+        ]
+      },
+      "contact": {
+        "heading": "Contact",
+        "items": [
+          ["hello@geo.agency", "mailto:hello@geo.agency"],
+          ["LINE @geoagency", "#"],
+          ["Book a call", "#contact"]
+        ]
+      }
+    }
+  }
+}

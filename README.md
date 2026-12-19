@@ -1,54 +1,68 @@
 # GEO + Marketing Agency Suite
 
-AI-powered agency toolkit built as **Claude Code skills** for running a full-service GEO (Generative Engine Optimization) and Digital Marketing agency.
+ชุดเครื่องมือ AI สำหรับรันธุรกิจ Agency ด้าน GEO (Generative Engine Optimization) และ Digital Marketing แบบครบวงจร
 
-## What's Inside
+สร้างบน **Claude Code / OpenCode skills framework** — ใช้ได้กับ AI agents หลายตัว
 
-### 🔍 GEO Skills (18 skills)
-Optimize websites for AI-powered search engines (ChatGPT, Perplexity, Gemini, Google AI Overviews).
+---
 
-| Skill | Purpose |
+## สิ่งที่มีในชุด
+
+**รวมทั้งหมด 96 skills:**
+- 18 GEO skills (ปรับเว็บให้ AI แนะนำ)
+- 17 Marketing skills (การตลาดดิจิทัล)
+- 35 SEO + Marketing skills จาก Corey Haines (SEO, CRO, Content, Email, กลยุทธ์)
+- 1 Custom Hybrid skill (รวม SEO+GEO)
+- 7 Agency Operations (บริหาร agency)
+- ฐานความรู้ + คู่มือทีม
+
+---
+
+### GEO Skills (18 skills)
+ปรับเว็บไซต์ให้ AI Search แนะนำ (ChatGPT, Perplexity, Gemini, Google AI Overviews)
+
+| Skill | ทำอะไร |
 |---|---|
-| `geo` | Main orchestrator — routes to sub-skills |
-| `geo-audit` | Full GEO+SEO audit with parallel subagent delegation |
-| `geo-onboarding` | Client intake and project setup |
-| `geo-citability` | AI citability scoring and optimization |
-| `geo-crawlers` | AI crawler access analysis (robots.txt, meta tags) |
-| `geo-llmstxt` | llms.txt generation and validation |
-| `geo-schema` | Schema.org structured data audit and generation |
-| `geo-technical` | Technical SEO with GEO-specific checks |
-| `geo-content` | Content quality and E-E-A-T assessment |
-| `geo-brand-mentions` | Brand mention and authority scanning |
-| `geo-platform-optimizer` | Platform-specific AI search optimization |
-| `geo-competitor` | Competitor intelligence and gap analysis |
-| `geo-content-writer` | Domain-aware GEO content generation |
-| `geo-monitor` | AI citation monitoring over time |
-| `geo-multilang` | Bilingual Thai+English schema and content |
-| `geo-rag` | Multi-domain RAG knowledge routing |
-| `geo-report` | Markdown GEO report generator |
-| `geo-report-pdf` | Professional PDF report with gauges and charts |
+| `geo` | ตัวควบคุมหลัก — ส่งต่อไปยัง skill ย่อย |
+| `geo-audit` | ตรวจ GEO+SEO ครบวงจร (รัน subagent คู่ขนาน) |
+| `geo-onboarding` | รับลูกค้าใหม่ + ตั้งค่าโปรเจค |
+| `geo-citability` | ให้คะแนน AI Citability (0-100) |
+| `geo-crawlers` | ตรวจว่า AI crawler เข้าเว็บได้ไหม |
+| `geo-llmstxt` | สร้างและตรวจสอบไฟล์ llms.txt |
+| `geo-schema` | ตรวจและสร้าง Schema.org สำหรับ AI |
+| `geo-technical` | ตรวจ Technical SEO เฉพาะ GEO |
+| `geo-content` | ประเมินคุณภาพเนื้อหา E-E-A-T |
+| `geo-brand-mentions` | สแกน Brand Mention ทั่วเว็บ |
+| `geo-platform-optimizer` | ปรับเฉพาะแพลตฟอร์ม (ChatGPT, Gemini ฯลฯ) |
+| `geo-competitor` | วิเคราะห์คู่แข่ง + หา gap |
+| `geo-content-writer` | เขียน content ที่ AI ชอบ cite (แยกตามอุตสาหกรรม) |
+| `geo-monitor` | ติดตาม AI citation ต่อเนื่อง |
+| `geo-multilang` | สร้าง schema + content ทั้งไทยและอังกฤษ |
+| `geo-rag` | ฐานความรู้เฉพาะอุตสาหกรรม (Medical, Pet, Dining, Real Estate) |
+| `geo-report` | สร้างรายงาน GEO แบบ Markdown |
+| `geo-report-pdf` | สร้างรายงาน PDF พร้อมกราฟ + แผนภูมิ |
 
-### 📈 Marketing Skills (16 skills)
-Full digital marketing workflow from audit to execution.
+### Marketing Skills (17 skills)
+การตลาดดิจิทัลครบวงจร ตั้งแต่ audit ถึงลงมือทำ
 
-| Skill | Purpose |
+| Skill | ทำอะไร |
 |---|---|
-| `market` | Main orchestrator — routes to sub-skills |
-| `market-audit` | Marketing audit orchestrator |
-| `market-onboarding` | Client intake and project setup |
-| `market-ads` | Ad creative and copy generation |
-| `market-brand` | Brand voice analysis and guidelines |
-| `market-competitors` | Competitive intelligence analysis |
-| `market-copy` | Copywriting analysis and generation |
-| `market-emails` | Email sequence generation |
-| `market-funnel` | Sales funnel analysis and optimization |
-| `market-landing` | Landing page CRO analysis |
-| `market-launch` | Product/service launch playbook |
-| `market-proposal` | Client proposal generator |
-| `market-report` | Markdown marketing report generator |
-| `market-report-pdf` | Professional PDF marketing report |
-| `market-seo` | SEO content audit |
-| `market-social` | Social media content calendar |
+| `market` | ตัวควบคุมหลัก — ส่งต่อไปยัง skill ย่อย |
+| `market-audit` | ตรวจการตลาดครบวงจร |
+| `market-onboarding` | รับลูกค้าใหม่ + ตั้งค่าโปรเจค |
+| `market-ads` | สร้างชิ้นงานโฆษณา |
+| `market-brand` | วิเคราะห์เสียงแบรนด์ |
+| `market-competitors` | วิเคราะห์คู่แข่ง |
+| `market-copy` | วิเคราะห์และเขียน copy |
+| `market-emails` | สร้างลำดับอีเมล |
+| `market-funnel` | วิเคราะห์และปรับ Sales Funnel |
+| `market-landing` | วิเคราะห์ Landing Page (CRO) |
+| `market-launch` | แผนเปิดตัวสินค้า/บริการ |
+| `market-proposal` | สร้าง proposal ให้ลูกค้า |
+| `market-report` | สร้างรายงานการตลาด Markdown |
+| `market-report-pdf` | สร้างรายงาน PDF สำหรับลูกค้า |
+| `market-seo` | ตรวจ SEO ด้านเนื้อหา |
+| `market-social` | ปฏิทิน Social Media |
 
 ### 🛠 Agency Operations (8 skills)
 | Skill | Purpose |
@@ -62,53 +76,175 @@ Full digital marketing workflow from audit to execution.
 | `flowaccount-billing` | FlowAccount invoicing and payment tracking |
 | `agency-automations` | Workflow automation orchestrator |
 
-### 📚 Knowledge Base (`_evolution/`)
-Institutional memory that persists across engagements:
-- **Bug log** — tracked issues with root cause and fix
-- **Lessons** — indexed insights from real client work
-- **Patterns** — what works, what fails, client preferences
-- **Changelog** — system evolution history
+### SEO + Marketing Skills จาก Corey Haines (35 skills)
+Skills จาก [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) เสริมส่วนที่ suite เดิมยังขาด
 
-## Key Features
+#### SEO และการค้นหา (5)
+| Skill | ทำอะไร |
+|---|---|
+| `seo-audit-detailed` | ตรวจ Technical + On-page SEO เชิงลึก |
+| `ai-seo` | เชื่อม SEO กับ AI Search (AEO/GEO/LLMO) |
+| `programmatic-seo` | สร้างหน้าเว็บจำนวนมากจาก template + data |
+| `schema-markup` | ใส่ Structured Data สำหรับ Rich Snippets |
+| `site-architecture` | ออกแบบโครงสร้างเว็บ + URL |
 
-- **Bilingual support** — Thai + English reports and content
-- **Evidence-based scoring** — clients can verify findings independently
-- **Professional PDF reports** — score gauges, charts, color-coded tables
-- **Domain-aware RAG** — Medical, Pet Care, Dining, Real Estate knowledge
-- **Client lifecycle management** — from lead to renewal
-- **Continuous improvement** — learns from every engagement
-- **Slack + Discord** — automated team notifications and client alerts
-- **FlowAccount** — Thai accounting integration for invoicing and payments
-- **Workflow automation** — event-driven notifications and scheduled tasks
+#### เนื้อหาและ Copy (5)
+| Skill | ทำอะไร |
+|---|---|
+| `content-strategy` | วางแผน content 3-6 เดือน |
+| `copywriting` | เขียน copy ที่ขายได้ |
+| `copy-editing` | แก้ไข copy ให้ชัดเจนขึ้น |
+| `ad-creative` | สร้างชิ้นงานโฆษณา |
+| `social-content` | ปฏิทิน + content สำหรับ Social |
 
-## Tech Stack
+#### อีเมลและ Outreach (3)
+| Skill | ทำอะไร |
+|---|---|
+| `cold-email` | เขียน cold email หาลูกค้าใหม่ |
+| `email-sequence` | สร้างลำดับอีเมล nurture |
+| `lead-magnets` | ออกแบบของแถมเก็บ email |
 
-- **Claude Code** skills framework
-- **ReportLab** for PDF generation
-- **Python 3** for scripts
-- Bilingual fonts: Sathu (body) + Krungthep (headings) for Thai
+#### CRO — เพิ่ม Conversion (7)
+| Skill | ทำอะไร |
+|---|---|
+| `page-cro` | ปรับหน้าเว็บให้ convert |
+| `signup-flow-cro` | ปรับ flow การสมัคร |
+| `form-cro` | ปรับฟอร์มให้กรอกเสร็จ |
+| `popup-cro` | ปรับ popup/modal |
+| `onboarding-cro` | ปรับ onboarding หลังสมัคร |
+| `paywall-upgrade-cro` | ปรับให้คน upgrade จาก free |
+| `ab-test-setup` | ออกแบบ A/B test |
 
-## Installation
+#### กลยุทธ์และวิจัย (13)
+| Skill | ทำอะไร |
+|---|---|
+| `competitor-alternatives` | วิเคราะห์คู่แข่ง + หาจุดต่าง |
+| `customer-research` | วิจัยลูกค้าเป้าหมาย |
+| `marketing-psychology` | ใช้จิตวิทยาการตลาด |
+| `marketing-ideas` | Brainstorm ไอเดียแคมเปญ |
+| `pricing-strategy` | วางกลยุทธ์ราคา |
+| `launch-strategy` | แผนเปิดตัวสินค้า |
+| `referral-program` | ออกแบบโปรแกรมแนะนำเพื่อน |
+| `churn-prevention` | ลดการสูญเสียลูกค้า |
+| `community-marketing` | สร้าง community |
+| `free-tool-strategy` | ใช้ freemium ดึงลูกค้า |
+| `revops` | Revenue Operations |
+| `sales-enablement` | เครื่องมือช่วยทีมขาย |
+| `analytics-tracking` | ตั้งค่าและวัดผล analytics |
 
-1. Clone this repo into `~/.claude/skills/`:
-   ```bash
-   git clone git@github.com:ballbadboy/geo-marketing-suite.git ~/.claude/skills-repo
-   cp -R ~/.claude/skills-repo/* ~/.claude/skills/
-   ```
+### Hybrid Skill (สร้างเอง)
+| Skill | ทำอะไร |
+|---|---|
+| `seo-geo-hybrid` | รวม Traditional SEO + GEO เป็น audit เดียว — แพ็คเกจเด่นที่ขายได้แพงสุด |
 
-2. Install Python dependencies:
-   ```bash
-   pip install reportlab requests beautifulsoup4 lxml
-   ```
+### บริหาร Agency (7 skills)
+| Skill | ทำอะไร |
+|---|---|
+| `client-manager` | CRM บริหารลูกค้า |
+| `implementation-orchestrator` | แปลงผล audit เป็นแผนทำงาน sprint |
+| `skill-evolution` | ระบบเรียนรู้ต่อเนื่อง |
+| `slack-notifications` | แจ้งเตือนทาง Slack |
+| `discord-notifications` | แจ้งเตือนทาง Discord |
+| `flowaccount-billing` | ออกบิล FlowAccount (ระบบบัญชีไทย) |
+| `agency-automations` | ระบบ automation อัตโนมัติ |
 
-3. Use in Claude Code:
-   ```
-   /geo-audit https://example.com
-   /market-audit https://example.com
-   /geo-report-pdf
-   /client-manager dashboard
-   ```
+### ฐานความรู้ (`_evolution/`)
+ความจำของ agency ที่สะสมจากงานจริง:
+- **Bug log** — ปัญหาที่พบ + สาเหตุ + วิธีแก้
+- **Lessons** — บทเรียนจากงานลูกค้าจริง
+- **Patterns** — อะไรได้ผล อะไรไม่ได้ผล
+- **Changelog** — ประวัติการพัฒนาระบบ
 
-## License
+---
 
-Private — All rights reserved.
+## แพ็คเกจบริการ
+
+| แพ็คเกจ | ราคา (บาท) | ใช้ Skills อะไร | เหมาะกับ |
+|---------|-----------|----------------|----------|
+| **SEO พื้นฐาน** | 15,000-25,000 | seo-audit-detailed + schema + analytics | เว็บมีปัญหาเทคนิค |
+| **GEO (AI Search)** | 20,000-35,000 | geo-audit + ai-seo + brand-mentions | อยากให้ AI แนะนำ |
+| **SEO-GEO Hybrid** | 35,000-60,000 | seo-geo-hybrid (ครบทั้ง Google + AI) | ลูกค้าใหม่ครบวงจร |
+| **ผลิต Content** | 40,000-80,000 | content-strategy + programmatic-seo | ต้องการ content เยอะ |
+| **เพิ่ม Conversion** | 25,000-45,000 | page-cro + lead-magnets + email | มี traffic แต่ไม่ convert |
+| **แคมเปญเปิดตัว** | 50,000-100,000 | launch-strategy + ad-creative + email | เปิดตัวสินค้าใหม่ |
+| **ดูแลรายเดือน** | 40,000-80,000/เดือน | ทุก skill + client-manager | ดูแลต่อเนื่อง |
+
+---
+
+## คุณสมบัติเด่น
+
+- **สองภาษา** — รายงานและ content ทั้งไทยและอังกฤษ
+- **ให้คะแนนจากหลักฐาน** — ลูกค้าตรวจสอบได้เอง
+- **รายงาน PDF สวย** — กราฟ, แผนภูมิ, ตารางสี
+- **ฐานความรู้เฉพาะอุตสาหกรรม** — การแพทย์, โรงแรม, ร้านอาหาร, อสังหาริมทรัพย์
+- **บริหารลูกค้าครบวงจร** — ตั้งแต่ lead จนถึงต่อสัญญา
+- **เรียนรู้ต่อเนื่อง** — สะสมความรู้จากทุกงาน
+- **Slack + Discord** — แจ้งเตือนทีมอัตโนมัติ
+- **FlowAccount** — ออกบิลและติดตามการจ่ายเงิน (ระบบบัญชีไทย)
+- **ใช้ได้หลาย AI agent** — Claude Code, OpenCode, Cursor, Copilot
+
+---
+
+## เทคโนโลยีที่ใช้
+
+- **Claude Code / OpenCode** skills framework
+- **ReportLab** สำหรับสร้าง PDF
+- **Python 3** สำหรับ scripts
+- ฟอนต์สองภาษา: Sathu (เนื้อหา) + Krungthep (หัวข้อ) สำหรับภาษาไทย
+
+---
+
+## การติดตั้ง
+
+### สำหรับ Claude Code
+```bash
+git clone git@github.com:ballbadboy/geo-marketing-suite.git ~/.claude/skills-repo
+cp -R ~/.claude/skills-repo/* ~/.claude/skills/
+pip install reportlab
+```
+
+### สำหรับ OpenCode
+```bash
+git clone git@github.com:ballbadboy/geo-marketing-suite.git ~/.claude/skills-repo
+cp -R ~/.claude/skills-repo/* ~/.claude/skills/
+```
+OpenCode อ่าน skills จาก `~/.claude/skills/` ได้โดยตรง ดูรายละเอียดใน `OPENCODE-USAGE-TH.md`
+
+### ทดสอบ
+```bash
+# ตรวจ SEO+GEO ครบวงจร
+/seo-geo-hybrid https://example.com
+
+# ตรวจ SEO อย่างเดียว
+/seo-audit-detailed https://example.com
+
+# ตรวจ GEO อย่างเดียว
+/geo-audit https://example.com
+
+# วางแผน content
+/content-strategy
+
+# บริหารลูกค้า
+/client-manager dashboard
+```
+
+---
+
+## เอกสาร
+
+| ไฟล์ | เนื้อหา | ภาษา |
+|------|---------|------|
+| `TEAM-HANDBOOK-TH.md` | คู่มือทีมฉบับสมบูรณ์ — แพ็คเกจ, วิธีใช้, workflow, ฝึกพนักงาน | ไทย |
+| `CHEAT-SHEET-TH.md` | สรุปคำสั่ง — ตารางแก้ปัญหา, สูตรผสม, ราคา | ไทย |
+| `OPENCODE-USAGE-TH.md` | วิธีใช้ใน OpenCode | ไทย |
+| `TEAM-HANDBOOK.md` | Team handbook ฉบับเต็ม | EN |
+| `CHEAT-SHEET.md` | Quick reference | EN |
+| `SKILLS-INDEX.md` | รายชื่อ skills ทั้งหมด | EN |
+
+---
+
+## ลิขสิทธิ์
+
+Private — สงวนลิขสิทธิ์ทั้งหมด
+
+Marketing Skills (35 skills) ใช้ลิขสิทธิ์ MIT จาก [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)

@@ -29,13 +29,15 @@
 
 ### ระบบทำอะไรได้บ้าง?
 
-ระบบนี้คือชุดเครื่องมือ AI สำหรับรันเอเจนซี่ GEO + Marketing เต็มรูปแบบ ประกอบด้วย **38 skills** แบ่งเป็น:
+ระบบนี้คือชุดเครื่องมือ AI สำหรับรันเอเจนซี่ GEO + SEO + Marketing เต็มรูปแบบ ประกอบด้วย **96 skills** แบ่งเป็น:
 
 | กลุ่ม | จำนวน | หน้าที่ |
 |---|---|---|
 | **GEO Skills** | 18 | เพิ่มการมองเห็นในระบบ AI Search (ChatGPT, Perplexity, Gemini, Google AI Overviews) |
 | **Marketing Skills** | 17 | วิเคราะห์และทำ Digital Marketing ครบวงจร |
-| **Agency Operations** | 3 | บริหารลูกค้า, จัดแผนงาน, เรียนรู้จากงานจริง |
+| **SEO + Marketing Skills** | 35 | Traditional SEO เชิงลึก, CRO, Content, Email, กลยุทธ์ (จาก Corey Haines) |
+| **Hybrid Skill** | 1 | รวม Traditional SEO + GEO เป็น audit เดียว |
+| **Agency Operations** | 7 | บริหารลูกค้า, จัดแผนงาน, เรียนรู้จากงานจริง, แจ้งเตือน, ออกบิล |
 
 ### ข้อกำหนดเบื้องต้น / Prerequisites
 
@@ -199,7 +201,53 @@
 
 **ไฟล์ที่ได้:** `MARKETING-AUDIT.md`
 
-### 4.3 Quick Audit — ตรวจด่วน 60 วินาที
+### 4.3 SEO Audit เชิงลึก — ตรวจ Technical + On-page SEO
+
+**คำสั่ง:**
+```
+/seo-audit-detailed https://example.com
+```
+
+**สิ่งที่ตรวจ (เรียงตามลำดับสำคัญ):**
+
+| ลำดับ | หัวข้อ | ตรวจอะไร |
+|---|---|---|
+| 1 | Crawlability & Indexation | robots.txt, sitemap, index status, crawl budget |
+| 2 | Technical Foundations | Core Web Vitals (LCP, INP, CLS), HTTPS, mobile-friendly |
+| 3 | On-Page Optimization | title tags, meta descriptions, headings (H1-H6), URL structure |
+| 4 | Content Quality | E-E-A-T, thin content, keyword targeting, content depth |
+| 5 | Authority & Links | internal linking, orphan pages, anchor text |
+
+**ผลลัพธ์:** รายงานจัดลำดับ — Critical → High → Medium → Low พร้อมวิธีแก้เฉพาะจุด
+
+**ใช้เมื่อ:** ลูกค้าบอก "ทำไมไม่ติดอันดับ", "traffic ดรอป", "Google update โดน"
+
+### 4.4 SEO-GEO Hybrid Audit — ตรวจครบทั้ง Google + AI
+
+**คำสั่ง:**
+```
+/seo-geo-hybrid https://example.com
+```
+
+**ระบบจะรัน 3 เฟส:**
+
+| เฟส | ทำอะไร | ใช้ Skill |
+|---|---|---|
+| 1. Traditional SEO | ตรวจ technical + on-page + content | seo-audit-detailed |
+| 2. GEO (AI Search) | ตรวจ AI citability + brand mentions | geo-audit |
+| 3. Synthesis | รวมผล + หาจุดเชื่อม + วาง roadmap | seo-geo-hybrid |
+
+**ผลลัพธ์:**
+- SEO Score + GEO Score แยกกัน
+- จุดที่ทั้งสองช่องทางเสริมกัน (synergies)
+- Roadmap 90 วันแบบรวม
+
+**แพ็คเกจเด่นที่ขายได้แพงสุด:** 35,000-60,000 บาท
+
+**ประโยคขายงาน:**
+> "Agency ส่วนใหญ่ทำแค่ SEO หรือ GEO เราทำทั้งคู่ — ดึง traffic จากทั้ง Google และ AI อย่าง ChatGPT"
+
+### 4.5 Quick Audit — ตรวจด่วน 60 วินาที
 
 สำหรับ prospect ที่ยังไม่ได้เป็นลูกค้า หรือต้องการ preview:
 ```
@@ -209,7 +257,7 @@
 
 ได้ผลสรุปแบบย่อใน 1 นาที ใช้ปิดการขายได้
 
-### 4.4 Audit เฉพาะด้าน
+### 4.6 Audit เฉพาะด้าน
 
 ไม่ต้อง audit ทั้งหมดก็ได้ — เลือกเฉพาะด้าน:
 
@@ -291,7 +339,45 @@
 | ติดตาม AI citation | `/geo-monitor` | Citation report |
 | Optimize แต่ละ platform | `/geo-platform-optimizer` | Platform-specific fixes |
 
-### 6.2 Marketing Execution Skills
+### 6.2 SEO Execution Skills (จาก Corey Haines)
+
+| งาน | คำสั่ง | ผลลัพธ์ |
+|---|---|---|
+| ตรวจ Technical + On-page SEO | `/seo-audit-detailed https://example.com` | รายงาน SEO เชิงลึก |
+| เชื่อม SEO กับ AI Search | `/ai-seo` | กลยุทธ์ AI citation + SEO |
+| สร้างหน้าเว็บจำนวนมาก | `/programmatic-seo` | Template + data strategy |
+| ใส่ Structured Data | `/schema-markup` | JSON-LD implementation guide |
+| ออกแบบโครงสร้างเว็บ | `/site-architecture` | URL structure + navigation |
+| วางแผน content | `/content-strategy` | ปฏิทิน 3-6 เดือน |
+| เขียน copy ที่ขายได้ | `/copywriting` | Sales copy + rationale |
+| แก้ไข copy | `/copy-editing` | Copy ที่ชัดเจนขึ้น |
+| สร้างชิ้นงานโฆษณา | `/ad-creative` | Ad copy + creative brief |
+| Content สำหรับ Social | `/social-content` | ปฏิทิน social 30 วัน |
+| Cold email หาลูกค้า | `/cold-email` | ลำดับ 3-5 email |
+| Email sequence | `/email-sequence` | ลำดับ 5-7 email nurture |
+| สร้าง lead magnet | `/lead-magnets` | ของแถมเก็บ email |
+| ปรับหน้าเว็บให้ convert | `/page-cro` | CRO recommendations |
+| ปรับ flow สมัคร | `/signup-flow-cro` | Signup optimization |
+| ปรับฟอร์ม | `/form-cro` | Form optimization |
+| ปรับ popup | `/popup-cro` | Popup strategy |
+| ปรับ onboarding | `/onboarding-cro` | Onboarding flow |
+| ปรับ paywall | `/paywall-upgrade-cro` | Upgrade optimization |
+| A/B test | `/ab-test-setup` | Test design + implementation |
+| วิเคราะห์คู่แข่ง | `/competitor-alternatives` | Gap analysis |
+| วิจัยลูกค้า | `/customer-research` | Customer insights |
+| จิตวิทยาการตลาด | `/marketing-psychology` | Psychology recommendations |
+| ไอเดียแคมเปญ | `/marketing-ideas` | 10-20 campaign ideas |
+| กลยุทธ์ราคา | `/pricing-strategy` | Pricing recommendations |
+| แผนเปิดตัว | `/launch-strategy` | Launch playbook |
+| แนะนำเพื่อน | `/referral-program` | Referral program design |
+| ลดการสูญเสียลูกค้า | `/churn-prevention` | Churn prevention playbook |
+| สร้าง community | `/community-marketing` | Community strategy |
+| Freemium ดึงลูกค้า | `/free-tool-strategy` | Free tool strategy |
+| Revenue Operations | `/revops` | RevOps optimization |
+| เครื่องมือทีมขาย | `/sales-enablement` | Sales toolkit |
+| วัดผล analytics | `/analytics-tracking` | GA4 setup + tracking plan |
+
+### 6.3 Marketing Execution Skills
 
 | งาน | คำสั่ง | ผลลัพธ์ |
 |---|---|---|
@@ -560,6 +646,54 @@ Lead → Discovery → Proposal → Negotiation → Onboarding → Active → Re
 /geo brands https://url.com                  ← Brand mentions
 /geo llmstxt https://url.com                 ← llms.txt check/generate
 /geo platforms https://url.com               ← Platform readiness
+```
+
+### SEO + Hybrid
+```
+/seo-audit-detailed https://url.com             ← ตรวจ Technical + On-page SEO
+/seo-geo-hybrid https://url.com                 ← ตรวจครบทั้ง Google + AI (แพ็คเกจเด่น)
+/ai-seo                                         ← เชื่อม SEO กับ AI Search
+/programmatic-seo                                ← สร้างหน้าเว็บจำนวนมาก
+/schema-markup                                   ← ใส่ Structured Data
+/site-architecture                               ← ออกแบบโครงสร้างเว็บ
+```
+
+### SEO Content + Copy
+```
+/content-strategy                                ← วางแผน content 3-6 เดือน
+/copywriting                                     ← เขียน copy ที่ขายได้
+/copy-editing                                    ← แก้ไข copy
+/ad-creative                                     ← สร้างชิ้นงานโฆษณา
+/social-content                                  ← ปฏิทิน social media
+```
+
+### Email + Lead Gen
+```
+/cold-email                                      ← email หาลูกค้าใหม่
+/email-sequence                                  ← ลำดับ email nurture
+/lead-magnets                                    ← ของแถมเก็บ lead
+```
+
+### CRO (เพิ่ม Conversion)
+```
+/page-cro https://url.com                        ← ปรับหน้าเว็บให้ convert
+/signup-flow-cro                                 ← ปรับ flow สมัคร
+/form-cro                                        ← ปรับฟอร์ม
+/popup-cro                                       ← ปรับ popup
+/onboarding-cro                                  ← ปรับ onboarding
+/paywall-upgrade-cro                             ← ปรับ paywall
+/ab-test-setup                                   ← ออกแบบ A/B test
+```
+
+### กลยุทธ์
+```
+/competitor-alternatives                         ← วิเคราะห์คู่แข่ง
+/customer-research                               ← วิจัยลูกค้า
+/pricing-strategy                                ← กลยุทธ์ราคา
+/launch-strategy                                 ← แผนเปิดตัว
+/referral-program                                ← แนะนำเพื่อน
+/churn-prevention                                ← ลด churn
+/analytics-tracking                              ← วัดผล GA4
 ```
 
 ### Execution (GEO)
@@ -1191,6 +1325,7 @@ Lead → Discovery → Proposal → Negotiation → Onboarding → Active → Re
 
 ---
 
-**สร้างโดย:** GEO + Marketing Agency Suite v1.0
-**จำนวน Skills:** 38 (18 GEO + 17 Marketing + 3 Operations)
+**สร้างโดย:** GEO + Marketing Agency Suite v2.0
+**จำนวน Skills:** 96 (18 GEO + 17 Marketing + 35 SEO/Marketing จาก Corey Haines + 1 Hybrid + 7 Operations)
+**อัปเดตล่าสุด:** เมษายน 2026
 **พัฒนาด้วย:** Claude Code + Claude Opus

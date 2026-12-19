@@ -1,0 +1,25 @@
+# Knowledge files ที่มีข้อมูลเฉพาะ รพ. — ห้าม push ขึ้น GitHub
+# Hospital-specific knowledge — DO NOT push to public repo
+
+# Hospital-specific data (contains sensitive operational data)
+knowledge/hospital-profile.md
+knowledge/lessons-learned.md
+knowledge/decisions-log.md
+knowledge/jci-progress.md
+
+# Keep these templates/structure files in repo:
+# knowledge/README.md         (documentation)
+# knowledge/patterns.md       (generic patterns — shareable)
+# knowledge/agent-performance.md (template only)
+# knowledge/upgrade-log.md    (version history)
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
